@@ -1940,7 +1940,28 @@ function lines(ctx, text, max) {
   if (line) out.push(line);
   return out;
 }
+document.addEventListener("click",event=>{const a=document.getElementById("postcard-save-image");if(a&&event.target!==a){URL.revokeObjectURL(a.href);a.remove()}},true);
 async function download() {
+  const button = el(stage === 7 ? "completeDownload" : "downloadBtn");
+  const old = document.getElementById("postcard-save-image");
+  if (old) {URL.revokeObjectURL(old.href); old.remove();}
+  button.disabled = true;
+  try {
+    const blob = await renderCardPNG();
+    const link = document.createElement("a");
+    link.id = "postcard-save-image";
+    link.href = URL.createObjectURL(blob);
+    link.download = "hk-cinema-memory-postcard.png";
+    link.textContent = lang === "zh" ? "儲存 PNG" : "Save PNG";
+    link.className = "outline";
+    button.after(link);
+    link.click();
+    setTimeout(() => {URL.revokeObjectURL(link.href);link.remove()}, 90000);
+  } catch(err) {
+    alert((lang === "zh" ? "無法匯出圖片。 " : "Image export failed. ") + err.message);
+  } finally {button.disabled=false;}
+}
+async function renderCardPNG() {
   const c = document.createElement("canvas"),
     x = c.getContext("2d");
   const width = 1200,
@@ -2048,10 +2069,7 @@ async function download() {
       height - 30,
     );
   }
-  const link = document.createElement("a");
-  link.href = c.toDataURL("image/png");
-  link.download = "hk-cinema-memory-postcard.png";
-  link.click();
+  return new Promise((resolve,reject)=>c.toBlob(blob=>blob?resolve(blob):reject(new Error("PNG encoding failed")), "image/png"));
 }
 
 /* V16: six images per film, narrative frame notes, personal memory post office */
@@ -2439,8 +2457,8 @@ render = function () {
     set(
       "endText",
       txt(
-        "你選中的畫面已經成為一張電影明信片。翻到背面，再看看剛剛寫下的記憶；你可以下載保存，也可以選擇是否在記憶郵局展示。",
-        "Your selected image is now a cinema postcard. Turn it over to reread your memory, download it, or decide whether to display it in the memory post office.",
+        "翻到背面重讀你的回憶，或下載明信片的正反面。",
+        "Turn your postcard over to reread your memory or download both sides.",
       ),
     );
     syncCompleted();
