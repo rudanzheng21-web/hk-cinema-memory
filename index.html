@@ -1,0 +1,3829 @@
+<!doctype html>
+<html lang="zh-Hant"
+  ><head
+    ><meta charset="utf-8" /><meta
+      name="viewport"
+      content="width=device-width,initial-scale=1" /><title
+      >香港電影・記憶漫遊</title
+    ><link rel="stylesheet" href="./archive.css"></head
+  ><body
+    ><header class="top"
+      ><div class="brand"
+        ><span class="seal">港影</span
+        ><div
+          ><strong id="brand">香港電影・記憶漫遊</strong
+          ><small id="brandSub">線上電影記憶之旅</small></div
+        ></div
+      ><div class="topRight"
+        ><div class="navActions" id="navActions"
+          ><button
+            class="navAction"
+            id="globalBack"
+            onclick="go(Math.max(0, stage - 1))"
+            aria-label="返回"
+            >返回</button
+          ><button
+            class="navAction navHome"
+            id="globalHome"
+            onclick="go(0)"
+            aria-label="回到首頁"
+            >回到首頁</button
+          ></div
+        ><span id="stageLabel" class="counter mono"></span
+        ><button class="lang" id="langBtn" onclick="toggleLang()">EN</button
+        ><button
+          class="navAction galleryNav"
+          id="openWall"
+          onclick="openPostcardWall()"
+          >記憶郵局</button
+        ></div
+      ></header
+    ><main class="theatre">
+      <section class="scene active" id="scene0"
+        ><div class="cover"
+          ><div class="filmFrames"
+            ><img src="HK13.jpg" alt="" /><img
+              src="HK29.webp"
+              alt="" /><img src="HK40.jpg" alt="" /></div
+          ><div class="coverText"
+            ><div class="coverMeta"
+              ><div
+                ><div class="eyebrow" id="coverEyebrow"></div
+                ><h1 id="coverTitle"></h1><p class="lead" id="coverText"></p
+                ><aside class="tour-how-to" aria-labelledby="tourHowToTitle"
+                  ><h3 id="tourHowToTitle"></h3
+                  ><p id="tourHowToText"></p></aside
+                ><button
+                  class="primary"
+                  id="startBtn"
+                  onclick="go(1)"
+                ></button></div></div></div></div
+      ></section>
+      <section class="scene" id="scene1"
+        ><div class="sceneInner"
+          ><div class="breadcrumb" id="selectEyebrow"></div
+          ><h2 class="sceneTitle" id="selectTitle"></h2
+          ><p class="sectionIntro" id="selectText"></p
+          ><div class="objectGrid" id="objects"></div></div
+      ></section>
+      <section class="scene" id="scene2"
+        ><div class="sceneInner"
+          ><button class="smallBack" onclick="go(1)" id="backObjects"></button
+          ><div class="breadcrumb" id="clueEyebrow"></div
+          ><h2 class="sceneTitle" id="clueTitle"></h2
+          ><p class="sectionIntro" id="clueIntro"></p
+          ><div class="clueGrid" id="clues"></div
+          ><div class="rationale" id="clueNote"></div></div
+      ></section>
+      <section class="scene" id="scene3"
+        ><div class="sceneInner"
+          ><button class="smallBack" onclick="go(2)" id="backClues"></button
+          ><div class="breadcrumb" id="filmEyebrow"></div
+          ><h2 class="sceneTitle" id="filmTitle"></h2
+          ><p class="sectionIntro" id="filmIntro"></p
+          ><div class="filmGrid" id="films"></div></div
+      ></section>
+      <section class="scene" id="scene4"
+        ><div class="sceneInner"
+          ><button class="smallBack" onclick="go(3)" id="backFilms"></button
+          ><div class="breadcrumb" id="dossierEyebrow"></div
+          ><div class="spotlight"
+            ><div class="spotlightMedia"
+              ><img id="dossierImage" src="HK13.jpg" alt="" /></div
+            ><div class="spotlightSummary"
+              ><h2 id="dossierTitle"></h2><p id="dossierLead"></p
+              ><p class="dossier-clue" id="dossierClue" hidden></p
+              ><div class="controls spotlightActions"
+                ><button
+                  class="primary"
+                  id="pickImageBtn"
+                  onclick="go(5)"
+                ></button></div></div
+            ><div class="dossier-reference"
+              ><div class="tabs" id="detailTabs"></div
+              ><div class="detail" id="detailBox"></div></div></div></div
+      ></section>
+      <section class="scene" id="scene5"
+        ><div class="sceneInner"
+          ><button class="smallBack" onclick="go(4)" id="backDossier"></button
+          ><div class="breadcrumb" id="shotsEyebrow"></div
+          ><h2 class="sceneTitle" id="shotsTitle"></h2
+          ><p class="sectionIntro" id="shotsText"></p
+          ><div class="gallery" id="shots"></div
+          ><div class="shotStory" id="shotStory" hidden
+            ><div class="shotStoryTop"
+              ><span id="shotStoryLabel"></span
+              ><button
+                class="outline compact"
+                id="shotStoryClose"
+                onclick="toggleShotStory(false)"
+                >收起</button
+              ></div
+            ><p id="shotStoryText"></p></div
+          ><div class="galleryButtons" hidden
+            ><button
+              class="outline"
+              id="moreRecords"
+              onclick="toggleShotStory(true)"
+            ></button
+            ><button
+              class="primary"
+              id="toPost"
+              onclick="go(6)"
+              disabled
+            ></button></div
+          ><div class="status" id="shotStatus"></div></div
+      ></section>
+      <section class="scene" id="scene6"
+        ><div class="sceneInner"
+          ><button class="smallBack" onclick="go(5)" id="backShots"></button
+          ><div class="breadcrumb" id="postEyebrow"></div
+          ><h2 class="sceneTitle" id="postTitle"></h2
+          ><p class="sectionIntro" id="postIntro"></p
+          ><div class="postLayout"
+            ><div class="fields"
+              ><label id="nameLabel" for="visitorName"></label
+              ><input
+                id="visitorName"
+                maxlength="70"
+                oninput="updateCard()" /><label
+                id="memoryLabel"
+                for="memoryText"
+              ></label
+              ><textarea
+                id="memoryText"
+                maxlength="550"
+                oninput="updateCard()"
+              ></textarea
+              ><div class="controls"
+                ><button
+                  class="primary"
+                  id="finishBtn"
+                  onclick="finish()"
+                ></button></div
+              ><div class="postTools" hidden
+                ><button
+                  class="outline"
+                  id="downloadBtn"
+                  onclick="download()"
+                ></button></div
+              ><div class="status" id="postStatus"></div></div
+            ><div
+              ><div class="postcard"
+                ><div class="postInner" id="postInner"
+                  ><div class="face front"
+                    ><img id="postImage" src="HK13.jpg" alt="" /><b
+                      id="postFilm"
+                    ></b></div
+                  ><div class="face back"
+                    ><div class="written" id="postMessage"></div
+                    ><div
+                      ><div class="stamp" id="postStamp"></div
+                      ><p id="postFrom"></p></div></div></div></div
+              ><button
+                type="button"
+                class="outline"
+                id="flipBtn"
+                aria-pressed="false"
+                aria-controls="postInner"
+                onclick="flip()"
+              ></button></div></div></div
+      ></section>
+      <section class="scene" id="scene7"
+        ><div class="sceneInner completedInner"
+          ><div class="breadcrumb" id="endEyebrow"></div
+          ><h2 class="sceneTitle" id="endTitle"></h2
+          ><p class="sectionIntro" id="endText"></p
+          ><div class="completedLayout"
+            ><div class="completedCardCol"
+              ><div class="postcard completedPostcard"
+                ><div class="postInner" id="completeInner"
+                  ><div class="face front"
+                    ><img id="completeImage" src="HK13.jpg" alt="" /><b
+                      id="completeFilm"
+                    ></b></div
+                  ><div class="face back"
+                    ><div class="written" id="completeMessage"></div
+                    ><div
+                      ><div class="stamp" id="completeStamp"></div
+                      ><p id="completeFrom"></p></div></div></div></div
+              ><div class="completedActions"
+                ><button
+                  class="outline"
+                  id="completeFlip"
+                  onclick="flipCompleted()"
+                ></button
+                ><button
+                  class="outline"
+                  id="completeDownload"
+                  onclick="download()"
+                ></button></div></div
+            ><div class="privacyPanel"
+              ><div class="eyebrow" id="shareEyebrow"></div
+              ><h3 id="shareTitle"></h3><p id="shareLead"></p
+              ><div class="privacyChoices"
+                ><button
+                  class="visibilityOption"
+                  onclick="setVisibility('private')"
+                  id="privateChoice"
+                ></button
+                ><button
+                  class="visibilityOption"
+                  onclick="setVisibility('public')"
+                  id="publicChoice"
+                ></button></div
+              ><div
+                id="sharingDisclosure"
+                class="sharingDisclosure"
+                aria-live="polite"
+              ></div
+              ><button
+                class="primary"
+                id="saveDecision"
+                onclick="saveDecision()"
+                disabled
+              ></button
+              ><div
+                class="decisionNotice"
+                id="decisionNotice"
+                aria-live="polite"
+              ></div
+              ><div class="controls"
+                ><button
+                  class="outline"
+                  id="wallLinkEnd"
+                  onclick="openPostcardWall()"
+                ></button
+                ><button
+                  class="outline"
+                  id="againBtn"
+                  onclick="restart()"
+                ></button></div></div></div></div
+      ></section>
+      <section class="scene" id="scene8"
+        ><div class="sceneInner wallScene"
+          ><div class="breadcrumb" id="wallEyebrow"></div
+          ><h2 class="sceneTitle" id="wallTitle"></h2
+          ><p class="sectionIntro" id="wallLead"></p
+          ><div class="wallCount" id="wallCount"></div
+          ><div class="wallGrid" id="wallGrid"></div
+          ><div class="controls"
+            ><button
+              class="outline"
+              id="wallBack"
+              onclick="closePostcardWall()"
+            ></button
+            ><button
+              class="outline"
+              id="wallRestart"
+              onclick="restart()"
+            ></button></div></div
+      ></section> </main
+    ><div class="lightbox" id="lightbox"
+      ><button
+        type="button"
+        aria-label="Close"
+        onclick="closeLightbox()"
+        id="lightboxClose"
+        >關閉</button
+      ><img id="fullImage" src="" alt="" /></div><script src="./archive-00.js"></script>
+<script src="./archive-01.js"></script>
+<script src="./archive-02.js"></script>
+<script>
+/* Bilingual research citations from Memory Archive v12, public/research-data.js. */
+window.HKArchiveSupplement = [
+  {
+    id: "archive-v12-source-berry",
+    title: {
+      en: "Berry (2004) · Postsocialist Cinema in Post-Mao China",
+      zh: "Berry (2004) · Postsocialist Cinema in Post-Mao China",
+    },
+    description: {
+      en: "Conceptual background in Mainland cinema; publisher description checked. Do not treat this as a periodization of Hong Kong, 1990–2010.",
+      zh: "內地電影的概念背景；已核對出版社介紹。不可視為香港1990—2010年的分期依據。",
+    },
+    sourceUrl:
+      "https://www.routledge.com/Postsocialist-Cinema-in-Post-Mao-China-The-Cultural-Revolution-after-the-Cultural-Revolution/Berry/p/book/9780203502471",
+    type: {
+      zh: "研究文獻",
+      en: "Research literature",
+    },
+    films: [],
+    edition: "Memory Archive v12",
+  },
+  {
+    id: "archive-v12-source-szeto",
+    title: {
+      en: "Szeto & Chen (2012) · Mainlandization or Sinophone translocality? · 6(2), 115–134",
+      zh: "Szeto & Chen (2012) · Mainlandization or Sinophone translocality? · 6(2), 115–134",
+    },
+    description: {
+      en: "Academic bridge: co-production, labour and different Sinophone audiences. Bibliography and abstract checked; not a full-text close reading.",
+      zh: "學術橋梁：合拍、勞動與不同華語觀眾。已核對書目及摘要；尚非全文細讀。",
+    },
+    sourceUrl: "https://doi.org/10.1386/jcc.6.2.115_1",
+    type: {
+      zh: "研究文獻",
+      en: "Research literature",
+    },
+    films: [],
+    edition: "Memory Archive v12",
+  },
+  {
+    id: "archive-v12-source-labour",
+    title: {
+      en: "Szeto & Chen (2013) · To work or not to work · Jump Cut 55",
+      zh: "Szeto & Chen (2013) · To work or not to work · Jump Cut 55",
+    },
+    description: {
+      en: "Repository abstract describes flexible independent production in the 1990s and co-production in the 2000s. It does not reduce change to 1997.",
+      zh: "大學庫摘要描述1990年代靈活獨立生產與2000年代合拍制度，不把變化簡化為1997年。",
+    },
+    sourceUrl:
+      "https://scholars.ln.edu.hk/en/publications/to-work-or-not-to-work-the-dilemma-of-hong-kong-film-labour-in-th/",
+    type: {
+      zh: "研究文獻",
+      en: "Research literature",
+    },
+    films: [],
+    edition: "Memory Archive v12",
+  },
+  {
+    id: "archive-v12-source-klein",
+    title: {
+      en: "Klein (2007) · Kung Fu Hustle: Transnational production and the global Chinese-language film · 1(3), 189–208",
+      zh: "Klein (2007) · Kung Fu Hustle: Transnational production and the global Chinese-language film · 1(3), 189–208",
+    },
+    description: {
+      en: "The abstract identifies the strategic interconnection of Hong Kong, Chinese and Hollywood industries. Full article requires further team reading.",
+      zh: "摘要指出香港、內地與好萊塢產業的策略性聯繫。全文仍待團隊進一步閱讀。",
+    },
+    sourceUrl: "https://doi.org/10.1386/jcc.1.3.189_1",
+    type: {
+      zh: "研究文獻",
+      en: "Research literature",
+    },
+    films: ["kh"],
+    edition: "Memory Archive v12",
+  },
+  {
+    id: "archive-v12-source-cepa",
+    title: {
+      en: "CEPA (2003) · Annex 4 · pp. 18–19",
+      zh: "CEPA (2003) · Annex 4 · pp. 18–19",
+    },
+    description: {
+      en: "Historical policy text: quota-free entry is conditional on approval; jointly produced films receive Mainland distribution treatment. This does not prove any individual film’s approval status.",
+      zh: "歷史政策原文：免配額進口須經批准，合拍片獲內地發行待遇。此文件不能證明任一單片的審批身份。",
+    },
+    sourceUrl:
+      "https://www.tid.gov.hk/en/our_work/cepa/legal_text/files/annex4.pdf",
+    type: {
+      zh: "政策及公共紀錄",
+      en: "Policy and public records",
+    },
+    films: [],
+    edition: "Memory Archive v12",
+  },
+  {
+    id: "archive-v12-source-fund",
+    title: {
+      en: "Film Development Council · Film Production Financing Scheme",
+      zh: "Film Development Council · Film Production Financing Scheme",
+    },
+    description: {
+      en: "Current institutional page distinguishes the 1999 fund and the 2007 financing scheme. Current application rules are not evidence of historical rules.",
+      zh: "現行機構頁區分1999年基金與2007年融資計劃。現行申請規則不能用作歷史規則的證據。",
+    },
+    sourceUrl: "https://www.fdc.gov.hk/en/applications.php",
+    type: {
+      zh: "政策及公共紀錄",
+      en: "Policy and public records",
+    },
+    films: ["er"],
+    edition: "Memory Archive v12",
+  },
+  {
+    id: "archive-v12-source-iffr",
+    title: {
+      en: "IFFR (2020) · Made in Hong Kong",
+      zh: "IFFR (2020) · Made in Hong Kong",
+    },
+    description: {
+      en: "Lists Andy Lau and Doris Yang as producers and Nicetop Independent Limited as production company. Other official records associate the film with Teamwork; the company relationship remains unresolved.",
+      zh: "列劉德華、Doris Yang為製片，Nicetop Independent Limited為製作公司。其他官方資料連結Teamwork；兩者公司關係仍待核實。",
+    },
+    sourceUrl: "https://iffr.com/en/iffr/2020/films/made-in-hong-kong",
+    type: {
+      zh: "放映和製作資料",
+      en: "Screening and production credits",
+    },
+    films: ["mh"],
+    edition: "Memory Archive v12",
+  },
+  {
+    id: "archive-v12-source-teamwork",
+    title: {
+      en: "Hong Kong production directory · Teamwork Motion Pictures",
+      zh: "Hong Kong production directory · Teamwork Motion Pictures",
+    },
+    description: {
+      en: "Lists Made in Hong Kong among company works. Preserve its difference from IFFR’s company field; check original screen credits before merging entities.",
+      zh: "將《香港製造》列入公司作品。保留與IFFR公司字段的差異；合併實體前應核對原始片尾署名。",
+    },
+    sourceUrl:
+      "https://fpf.ccidahk.gov.hk/en/production_directory/detail.php?id=597",
+    type: {
+      zh: "放映和製作資料",
+      en: "Screening and production credits",
+    },
+    films: ["mh"],
+    edition: "Memory Archive v12",
+  },
+  {
+    id: "archive-v12-source-echoes",
+    title: {
+      en: "HKSAR Government · 21 February 2010 · Crystal Bear announcement",
+      zh: "HKSAR Government · 21 February 2010 · Crystal Bear announcement",
+    },
+    description: {
+      en: "Contemporaneous account of Film Development Fund support and Berlin promotion for Echoes of the Rainbow. A government account, not an independent evaluation of funding effects.",
+      zh: "同期記載《歲月神偷》的電影發展基金支持與柏林推廣。這是政府敘述，不是對資助效果的獨立評估。",
+    },
+    sourceUrl:
+      "https://www.info.gov.hk/gia/general/201002/21/P201002210021.htm",
+    type: {
+      zh: "政策及公共紀錄",
+      en: "Policy and public records",
+    },
+    films: ["er"],
+    edition: "Memory Archive v12",
+  },
+  {
+    id: "archive-v12-source-hkfa",
+    title: {
+      en: "Hong Kong Film Archive · Echoes of the Rainbow",
+      zh: "Hong Kong Film Archive · Echoes of the Rainbow",
+    },
+    description: {
+      en: "Lists Dadi Media, Big Pictures and Film Development Fund under production companies. The listing establishes attribution, not investment proportions or formal co-production approval.",
+      zh: "出品欄列大地傳媒、Big Pictures及電影發展基金。名單確立署名，並非投資比例或正式合拍審批證明。",
+    },
+    sourceUrl:
+      "https://www.filmarchive.gov.hk/en/web/hkfa/pe-event-2021-mna-fs-film03.html",
+    type: {
+      zh: "放映和製作資料",
+      en: "Screening and production credits",
+    },
+    films: ["er"],
+    edition: "Memory Archive v12",
+  },
+];
+
+</script>
+<script>
+/* Filtered public metadata export adapted from the v23 catalogue workflow. */
+(function () {
+  const columns = [
+    "id",
+    "title_zh",
+    "title_en",
+    "group",
+    "films",
+    "source",
+    "source_url",
+    "rights",
+    "edition",
+  ];
+
+  function csvCell(value) {
+    let text = Array.isArray(value) ? value.join(" | ") : String(value ?? "");
+    if (/^[\s\uFEFF]*(?:[=+\-@]|[\t\r\n])/.test(text)) text = "'" + text;
+    return '"' + text.replaceAll('"', '""') + '"';
+  }
+
+  window.HKDownloadCatalogue = function (format, rows) {
+    const csv = format === "csv";
+    const body = csv
+      ? "\uFEFF" +
+        [
+          columns.join(","),
+          ...rows.map((row) =>
+            columns.map((key) => csvCell(row[key])).join(","),
+          ),
+        ].join("\r\n")
+      : JSON.stringify(rows, null, 2) + "\n";
+    const data = new Blob([body], {
+      type: csv ? "text/csv;charset=utf-8" : "application/json;charset=utf-8",
+    });
+    const url = URL.createObjectURL(data);
+    const download = document.createElement("a");
+    download.href = url;
+    download.download = `hk-cinema-catalogue.${format}`;
+    download.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+})();
+
+</script>
+<script src="./archive-05.js"></script>
+<script>
+(() => {
+  "use strict";
+  const T = (zh, en) => (lang === "zh" ? zh : en);
+  const n = (tag, text, cls) => {
+    const e = document.createElement(tag);
+    if (text !== undefined) e.textContent = text;
+    if (cls) e.className = cls;
+    return e;
+  };
+  const btn = (text, fn, cls = "outline") => {
+    const b = n("button", text, cls);
+    b.type = "button";
+    b.onclick = fn;
+    return b;
+  };
+  const kinds = {
+    object: [
+      "物件記憶",
+      "Object memories",
+      "HK11.jpg",
+      "從銀幕上的一件東西開始。",
+      "Start with one object on screen.",
+    ],
+    person: [
+      "人物記憶",
+      "People memories",
+      "HK12.jpg",
+      "從一位演員或電影工作者開始。",
+      "Start with an actor or filmmaker.",
+    ],
+    place: [
+      "取景地",
+      "Filming locations",
+      "wing-lee-2022.jpg",
+      "從實際取景地開始。",
+      "Start at a filming location.",
+    ],
+  };
+  const objectTokens = [
+    ["pineapple", "鳳梨罐頭", "Pineapple tin", "ce", "HK11.jpg"],
+    ["letter", "信紙", "Letter paper", "mh", "mh-lung-letter.jpg"],
+    ["hifi", "音響", "Hi-fi equipment", "ia", "HK25.jpg"],
+    ["lollipop", "棒棒糖", "Lollipop", "kh", "lollipop.webp"],
+    ["shoes", "皮鞋", "Shoes", "er", "HK39.jpg"],
+  ];
+  const objectNotes = {
+    pineapple: [
+      "《重慶森林》裡，何志武手裡拿著鳳梨罐頭。",
+      "Cop 223 holds a tin of pineapple in Chungking Express.",
+    ],
+    letter: [
+      "《香港製造》裡，中秋手裡拿著信紙。",
+      "Autumn Moon holds a sheet of letter paper in Made in Hong Kong.",
+    ],
+    hifi: [
+      "《無間道》：陳永仁與劉健明在音響店相遇。",
+      "Infernal Affairs: Chan and Lau meet in a hi-fi shop.",
+    ],
+    lollipop: [
+      "《功夫》：這支棒棒糖讓阿星想起童年遇見的女孩。",
+      "Kung Fu Hustle: the lollipop reminds Sing of the girl he met as a child.",
+    ],
+    shoes: [
+      "《歲月神偷》：羅家鞋店裡製作的皮鞋。",
+      "Echoes of the Rainbow: shoes made in the Laws’ shop.",
+    ],
+  };
+  // Stable cast order follows the role IDs already saved with postcards.
+  // Coordinates are the visible bounds (left, top, right, bottom) in source-image percentages.
+  const rolePhotos = {
+    ce: [
+      ["ce-cop-223.jpg", [4, 0, 96, 94]],
+      ["HK12.jpg", [10, 9, 56, 80]],
+      ["cop-663.jpg", [5, 15, 97, 91]],
+      ["HK10.jpg", [3, 2, 64, 98]],
+      ["attendant.webp"],
+    ],
+    mh: [
+      ["HK19.jpg", [15, 12, 78, 89]],
+      ["HK22.jpg", [65, 33, 100, 94]],
+      ["HK18.jpg", [0, 45, 29, 100]],
+      ["mh-susan.jpg", [55, 0, 100, 83]],
+    ],
+    ia: [
+      ["ia-chan.jpg", [13, 12, 88, 88]],
+      ["ia-lau.jpg", [31, 12, 100, 88]],
+      ["hon-wong.webp", [47, 3, 100, 77]],
+      ["ia-hon.jpg", [14, 12, 88, 88]],
+      ["HK27.jpg", [59, 19, 100, 74]],
+      ["mary.webp", [4, 5, 47, 72]],
+    ],
+    kh: [
+      ["HK31.jpg", [29, 0, 88, 96]],
+      ["bone.webp", [24, 2, 83, 98]],
+      ["HK33.jpeg"],
+      ["landlord.webp", [32, 7, 100, 95]],
+      ["beast.webp"],
+      ["HK34.jpg", [54, 18, 100, 100]],
+      ["HK36.jpg", [25, 18, 83, 100]],
+    ],
+    er: [
+      ["HK42.jpg", [52, 0, 94, 52]],
+      ["HK43.jpg", [43, 0, 100, 63]],
+      ["HK41.jpg", [0, 17, 70, 94]],
+      ["HK40.jpg", [3, 0, 88, 100]],
+      ["flora.webp", [25, 8, 100, 100]],
+    ],
+  };
+  const stillSources = {
+    "ia-chan.jpg":
+      "https://www.criterionforum.org/api/media/captures/1200w/7D3C8EEF-EF04-A434-6CBA-F0251EF428ED.jpg",
+    "ia-lau.jpg":
+      "https://www.criterionforum.org/api/media/captures/1200w/561C1506-565C-15F2-FD91-458C90240ECE.jpg",
+    "ia-hon.jpg":
+      "https://www.criterionforum.org/api/media/captures/1200w/DB2869D8-6DF2-94A5-2CAA-EAD2564F1705.jpg",
+    "ce-cop-223.jpg":
+      "https://www.criterionforum.org/api/media/captures/1200w/FB95F3B7-6A6B-3FB7-2FC0-51CBBE1834F2.jpg",
+    "mh-lung-letter.jpg": "https://walkup.yutiandesign.com/made-in-hong-kong/",
+    "mh-susan.jpg": "https://www.thepaper.cn/newsDetail_forward_1558784",
+    "cop-663.jpg":
+      "https://www.acmi.net.au/whats-on/focus-on-tony-leung-chiu-wai/chungking-express/",
+    "attendant.webp":
+      "https://i2.hdslb.com/bfs/archive/ffbc7ddb66339b217ebb50d9e343ef9667ce33e9.jpg",
+    "hon-wong.webp":
+      "https://static-cdn.nextapple.tw/prod/2022-12/C845B82DE39126A2E3CC9EE5176C8B89/ab6c337c44b8c496b936470ab85ae280_750.webp",
+    "mary.webp":
+      "https://www.lifeweek.com.cn/h5/article/detail.do?artId=200866",
+    "bone.webp":
+      "https://www.imdb.com/title/tt0373074/mediaviewer/rm2759074048/",
+    "landlord.webp":
+      "https://m1.aboluowang.com/uploadfile/2023/0202/20230202104130693.jpg",
+    "beast.webp": "https://m.baike.com/wikiid/3910848974985978949",
+    "flora.webp":
+      "https://www.imdb.com/title/tt1602572/mediaviewer/rm4183649792/",
+    "lollipop.webp":
+      "https://www.cinemagia.ro/actori/shengyi-huang-39829/poze-hires/73157/",
+  };
+  function keepsakePhoto(file, crop) {
+    return file
+      ? {
+          image: "" + file,
+          crop,
+          imageSource: stillSources[file.split("/").at(-1)],
+        }
+      : {};
+  }
+  function applyCrop(image, crop) {
+    if (!crop) return;
+    const [left, top, right, bottom] = crop;
+    image.style.setProperty(
+      "object-view-box",
+      `inset(${top}% ${100 - right}% ${100 - bottom}% ${left}%)`,
+    );
+    image.classList.add("keepsake-crop");
+  }
+  const legacyPeople = () => window.HK_ROOM?.people || [];
+  const records = () => {
+    const room = window.HK_ROOM;
+    return {
+      object: objectTokens.map(([id, zh, en, film, image, crop]) => ({
+        id,
+        category: "object",
+        name: { zh, en },
+        films: [film],
+        ...keepsakePhoto(image, crop),
+        note: objectNotes[id],
+      })),
+      person: Object.entries(window.HKFilmProfiles || {}).flatMap(([id, p]) =>
+        p.cast.map(([actor, role, actorEn, roleEn], i) => ({
+          id: id + "-role-" + i,
+          category: "person",
+          ...keepsakePhoto(...(rolePhotos[id]?.[i] || [])),
+          name: { zh: role, en: roleEn },
+          films: [id],
+          note: [
+            actor + " 飾。" + (window.HKFilmRoleNotes?.[id]?.[i]?.[0] || ""),
+            "Played by " +
+              actorEn +
+              ". " +
+              (window.HKFilmRoleNotes?.[id]?.[i]?.[1] || ""),
+          ],
+        })),
+      ),
+      place: (room?.places || [])
+        .filter((p) => Number.isFinite(p.lat) && Number.isFinite(p.lon))
+        .map((p) => ({
+          ...p,
+          category: "place",
+          note: [p.role?.zh, p.role?.en],
+        })),
+    };
+  };
+  const label = (id) =>
+    T(...(kinds[id] || ["一般明信片", "General postcards"]));
+  const name = (t) => t?.name?.[lang] || t?.name?.en || "";
+  const get = (cat, id) =>
+    records()[cat]?.find((t) => t.id === id) ||
+    (cat === "person" ? legacyPeople().find((t) => t.id === id) : undefined);
+  let map = null,
+    route = null;
+  function traceFor(t, id) {
+    return { film: id, kind: t.category, category: t.category, token: t.id };
+  }
+  window.HKMemoryRoutes = { kinds, label, records, get, traceFor, applyCrop };
+  window.HKOpenMemoryRoute = (id) => window.HKOpenLegacyMap?.(id);
+  window.HKExploreLocation = (id, where) =>
+    window.HKOpenMemoryRoute(where || (id === "er" ? "wing" : "escalator"));
+  function openClueFilm(token, index, keep) {
+    window.HKMemoryTrace = keep ? traceFor(token, DATA.films[index].id) : null;
+    chooseFilm(index);
+  }
+
+  function followClue(token, keep) {
+    const films = DATA.films
+      .map((film, index) => (token.films.includes(film.id) ? index : -1))
+      .filter((index) => index >= 0);
+    if (films.length === 1) {
+      openClueFilm(token, films[0], keep);
+      return;
+    }
+    if (films.length > 1) {
+      selectedClue = token.id;
+      keepClue = keep;
+      go(3);
+    }
+  }
+
+  function clueActions(token) {
+    const actions = n("div", undefined, "clue-actions");
+    const add = btn(
+      T("加入明信片", "Add to postcard"),
+      () => followClue(token, true),
+      "primary",
+    );
+    add.setAttribute(
+      "aria-label",
+      T("加入明信片：", "Add to postcard: ") + name(token),
+    );
+    actions.append(
+      add,
+      btn(T("跳過，繼續漫遊", "Skip and continue"), () =>
+        followClue(token, false),
+      ),
+    );
+    return actions;
+  }
+
+  let selectedPlaceId;
+  const placeScene = n("section", undefined, "scene");
+  placeScene.id = "scene10";
+  const placeInner = n("div", undefined, "sceneInner");
+  placeScene.append(placeInner);
+  document.querySelector("main.theatre").append(placeScene);
+  function renderMappedPlace(token) {
+    if (!token) return;
+    placeInner.replaceChildren(
+      n("div", T("取景地", "Filming location"), "breadcrumb"),
+      n("h2", name(token), "sceneTitle"),
+    );
+    const layout = n("div", undefined, "tour-place-layout");
+    const mapColumn = n("section", undefined, "tour-place-map");
+    const detail = n("section", undefined, "tour-place-comparison");
+    const mapHeader = n("div", undefined, "tour-place-map-header");
+    mapHeader.append(
+      n("h3", T("取景地圖", "Filming location map")),
+      btn(T("查看總地圖", "View full map"), () => window.HKOpenTotalMap?.()),
+    );
+    const container = n("div", undefined, "tour-leaflet");
+    container.setAttribute("role", "region");
+    container.setAttribute(
+      "aria-label",
+      T("電影取景地地圖", "Map of filming locations"),
+    );
+    mapColumn.append(mapHeader);
+    mapColumn.append(
+      window.L
+        ? container
+        : n(
+            "p",
+            T("地圖暫時未能載入。", "The map is temporarily unavailable."),
+          ),
+    );
+    const comparison = n("div", undefined, "tour-place-photos");
+    if (token.address?.[lang])
+      comparison.append(n("p", token.address[lang], "tour-clue-address"));
+    window.HKRenderStreetPair?.(comparison, token.id);
+    if (token.body?.[lang]) comparison.append(n("p", token.body[lang]));
+    detail.append(
+      n("h3", T("街景今昔", "Street views then and now")),
+      comparison,
+      clueActions(token),
+    );
+    layout.append(mapColumn, detail);
+    placeInner.append(layout);
+    if (window.L) {
+      const point = [token.lat, token.lon];
+      const currentMap = (map = window.L.map(container, {
+        scrollWheelZoom: false,
+        zoomControl: false,
+      }).setView(point, 16));
+      window.HKAddTextMapZoom?.(map);
+      window.HKMountOptionalBasemap(map, mapColumn, lang);
+      const icon = window.L.divIcon({
+        className: "tour-map-pin",
+        iconSize: [20, 20],
+        iconAnchor: [10, 10],
+      });
+      window.L.marker(point, { title: name(token), alt: name(token), icon })
+        .addTo(map)
+        .bindTooltip(n("span", name(token)));
+      requestAnimationFrame(() => {
+        if (map === currentMap) map.invalidateSize();
+      });
+    }
+  }
+
+  const routeKinds = ["place", "person", "object"];
+  const routeCopy = {
+    place: {
+      label: ["取景地", "Filming locations"],
+      entry: [
+        "把地圖攤開。沿著街道、扶梯和樓宇，去找鏡頭曾經停留的地方。",
+        "Unfold the map and follow the streets, escalators and buildings where the camera once stopped.",
+      ],
+      intro: [
+        "沿著地圖上的一處取景地，看看同一段街景如何留在銀幕上，又如何延續在今天的香港。",
+        "Choose a location on the map and see how the same streetscape lives on, on screen and in Hong Kong today.",
+      ],
+    },
+    person: {
+      label: ["角色", "Characters"],
+      entry: [
+        "翻開相冊，從一張面孔開始。看看這個角色遇見了誰，又在故事裡留下了甚麼。",
+        "Open the album and start with a face. Follow the character’s encounters and the traces they leave behind.",
+      ],
+      intro: [
+        "每張相片都停在一個人的故事中間。選一張想再看一眼的面孔，跟著那個角色走進電影。",
+        "Each photograph catches someone in the middle of a story. Choose a face you want to look at again and follow that character into the film.",
+      ],
+    },
+    object: {
+      label: ["物件", "Objects"],
+      entry: [
+        "從票夾抽出一格劇照。看看罐頭、音響或一雙皮鞋，如何被片中的人拿起、使用或留下。",
+        "Pull a film frame from the ticket folder. See how a tin, a stereo or a pair of shoes is handled, used or left behind on screen.",
+      ],
+      intro: [
+        "有些東西只在畫面裡停留一瞬，卻在故事裡留下很久。選一件物件，看看它曾經過誰的手。",
+        "Some objects appear on screen for only a moment but stay with the story. Choose one and find out whose hands it passed through.",
+      ],
+    },
+  };
+  const placeClues = {
+    wing: [
+      "沿著唐樓外牆走，想像鞋店開門時，這條街是怎樣的一個早晨。",
+      "Walk along the tenements and imagine the street at the hour the shoe shop opens.",
+    ],
+    escalator: [
+      "扶梯一級一級往上，把街道和樓上的窗戶拉得很近。",
+      "The escalator rises step by step, bringing the street close to the windows above.",
+    ],
+    mansions: [
+      "從彌敦道的招牌望進去，鏡頭跟著人群拐進大廈的通道。",
+      "Look past the signs on Nathan Road and follow the crowd into the building’s passageways.",
+    ],
+  };
+  const objectClues = {
+    pineapple: [
+      "何志武手裡拿著鳳梨罐頭。他在故事裡用罐頭的到期日，給自己的等待定下期限。",
+      "Cop 223 holds a tin of pineapple. In the film, he uses the expiry date to set a deadline for his wait.",
+    ],
+    letter: [
+      "中秋靠在屋邨欄杆旁，手裡拿著信紙。",
+      "Autumn Moon leans by the housing estate railing, holding a sheet of letter paper.",
+    ],
+    hifi: [
+      "兩個人坐在音響店裡聽同一首歌。此刻，他們還不知道對方是誰。",
+      "Two men sit in a hi-fi shop listening to the same song, each unaware of who the other is.",
+    ],
+    lollipop: [
+      "一支棒棒糖，讓阿星想起小時候伸過來的那隻手。",
+      "A lollipop reminds Sing of a hand held out to him as a child.",
+    ],
+    shoes: [
+      "鞋底在手上翻過來，羅家一天的工夫就從這裡開始。",
+      "A shoe turns over in a shoemaker’s hands, and the Laws’ working day begins.",
+    ],
+  };
+  let selectedClue = null,
+    keepClue = false;
+  function clueImage(token) {
+    const image = n("img");
+    image.src = token.image;
+    image.alt = name(token);
+    image.loading = "lazy";
+    if (token.category === "person") image.classList.add("tour-role-image");
+    applyCrop(image, token.crop);
+    return image;
+  }
+  // Group the clues themselves by what visitors will notice along each route.
+  const clueGroups = {
+    place: [
+      {
+        title: ["街巷之間", "Streets and lanes"],
+        copy: [
+          "沿著唐樓外牆，走回電影裡的街坊日常。",
+          "Follow the tenements back into neighbourhood life on screen.",
+        ],
+        ids: ["wing"],
+      },
+      {
+        title: ["上下之間", "Ways up and down"],
+        copy: [
+          "跟著每天上落的人，看街道怎樣接到半山。",
+          "Follow the daily commuters as the street climbs towards Mid-Levels.",
+        ],
+        ids: ["escalator"],
+      },
+      {
+        title: ["樓宇之內", "Inside buildings"],
+        copy: [
+          "從街口走進樓裡，看鏡頭如何穿過人群。",
+          "Step inside from the street and follow the camera through the crowd.",
+        ],
+        ids: ["mansions"],
+      },
+    ],
+    person: [
+      {
+        title: ["擦肩與重逢", "Encounters and reunions"],
+        copy: [
+          "從一次相遇或離別開始，看看人物怎樣走進彼此的生活。",
+          "Begin with a meeting or a parting and follow the people drawn into each other’s lives.",
+        ],
+        ids: [
+          "ce-role-3",
+          "ce-role-0",
+          "ce-role-1",
+          "ce-role-2",
+          "ce-role-4",
+          "mh-role-1",
+          "mh-role-0",
+          "mh-role-2",
+          "mh-role-3",
+          "kh-role-5",
+        ],
+      },
+      {
+        title: ["身份與立場", "Identity and allegiance"],
+        copy: [
+          "跟著身處兩邊的人，看他們怎樣隱藏身份、選擇立場，或回應別人的秘密。",
+          "Follow people caught between sides as they conceal an identity, choose a side or respond to someone else’s secret.",
+        ],
+        ids: [
+          "ia-role-0",
+          "ia-role-1",
+          "ia-role-2",
+          "ia-role-3",
+          "ia-role-4",
+          "ia-role-5",
+          "kh-role-0",
+          "kh-role-1",
+          "kh-role-4",
+          "kh-role-6",
+        ],
+      },
+      {
+        title: ["家人與街坊", "Family and neighbours"],
+        copy: [
+          "從一家人的生計、一條街上的鄰里，看看人物怎樣照應身邊的人。",
+          "Start with a family’s livelihood or a neighbourhood and see how people look after those around them.",
+        ],
+        ids: [
+          "er-role-0",
+          "er-role-1",
+          "er-role-2",
+          "er-role-3",
+          "er-role-4",
+          "kh-role-2",
+          "kh-role-3",
+        ],
+      },
+    ],
+    object: [
+      {
+        title: ["留在手上的記號", "Things that hold a memory"],
+        copy: [
+          "日期和滋味，讓人物想起一個人，或記住一段等待。",
+          "A date or a taste brings someone back to mind or marks a time spent waiting.",
+        ],
+        ids: ["pineapple", "lollipop"],
+      },
+      {
+        title: ["把人連起來的東西", "Things that bring people together"],
+        copy: [
+          "一封信或一段聲音，讓原本各走各路的人有了交集。",
+          "A letter or a piece of music brings separate lives briefly together.",
+        ],
+        ids: ["letter", "hifi"],
+      },
+      {
+        title: ["手上的生計", "Tools of a livelihood"],
+        copy: [
+          "從做出一雙鞋所費的工夫，看一家人怎樣過日子。",
+          "Look at the work that goes into a pair of shoes and how a family makes a living.",
+        ],
+        ids: ["shoes"],
+      },
+    ],
+  };
+  let selectedGroup = null;
+  const groupScene = n("section", undefined, "scene");
+  groupScene.id = "scene12";
+  const groupInner = n("div", undefined, "sceneInner");
+  groupScene.append(groupInner);
+  document.querySelector("main.theatre").append(groupScene);
+  function renderClueGroups() {
+    const kind = route || routeKinds[object];
+    const available = new Map(
+      records()[kind].map((token) => [token.id, token]),
+    );
+    const grid = n("div", undefined, "clueGrid tour-group-grid");
+    const heading = n(
+      "h2",
+      T("沿著哪一種線索走？", "Which kind of clue will you follow?"),
+      "sceneTitle",
+    );
+    groupInner.replaceChildren(
+      n("div", T(...routeCopy[kind].label), "breadcrumb"),
+      heading,
+      grid,
+    );
+    for (const group of clueGroups[kind]) {
+      const members = group.ids.map((id) => available.get(id)).filter(Boolean);
+      if (!members.length) continue;
+      const card = n("article", undefined, "clue tour-clue"),
+        copy = n("div");
+      const cover = members.find((token) => token.image);
+      if (cover) card.append(clueImage(cover));
+      copy.append(n("h3", T(...group.title)), n("p", T(...group.copy)));
+      copy.append(
+        btn(
+          T("翻看這組線索", "Open these clues"),
+          () => {
+            selectedGroup = group;
+            selectedClue = null;
+            go(2);
+          },
+          "openHint",
+        ),
+      );
+      card.append(copy);
+      grid.append(card);
+    }
+  }
+  window.HKRenderTourEntry = (step) => {
+    if (step === 1) {
+      const host = el("objects");
+      host.replaceChildren();
+      set(
+        "selectText",
+        T(
+          "桌上有一張地圖、一本相冊和一個票夾。你可以沿街道走，跟著一張面孔，或從一件曾在銀幕上出現的物件開始。",
+          "A map, an album and a ticket folder sit on the table. Follow a street, a face or an object you once saw on screen.",
+        ),
+      );
+      routeKinds.forEach((kind, index) => {
+        const archive = OBJECTS[index],
+          copyText = routeCopy[kind],
+          card = n("article", undefined, "object"),
+          copy = n("div", undefined, "objectContent");
+        const image = n("img");
+        image.src = "" + archive.image;
+        image.alt = "";
+        copy.append(
+          n("span", T(...copyText.label), "route-kind-label"),
+          n("h3", tr(archive)),
+          n("p", T(...copyText.entry)),
+          btn(L().open, () => chooseObject(index), "openHint"),
+        );
+        card.append(image, copy);
+        host.append(card);
+      });
+      return;
+    }
+    const kind = route || routeKinds[object];
+    if (step === 2) {
+      set(
+        "clueTitle",
+        selectedGroup ? T(...selectedGroup.title) : T(...routeCopy[kind].label),
+      );
+      set(
+        "clueIntro",
+        selectedGroup ? T(...selectedGroup.copy) : T(...routeCopy[kind].intro),
+      );
+      set("clueNote", "");
+      el("clueNote").hidden = true;
+      const host = el("clues");
+      host.replaceChildren();
+      const options = records()[kind];
+      const byId = new Map(options.map((token) => [token.id, token]));
+      const visible = selectedGroup
+        ? selectedGroup.ids.map((id) => byId.get(id)).filter(Boolean)
+        : options;
+      for (const token of visible) {
+        const card = n("article", undefined, "clue tour-clue"),
+          copy = n("div");
+        const cue =
+          kind === "place"
+            ? placeClues[token.id]
+            : kind === "object"
+              ? objectClues[token.id]
+              : null;
+        const subtitle = cue ? T(...cue) : token.note?.[lang === "zh" ? 0 : 1];
+        copy.append(n("h3", name(token)));
+        if (subtitle) copy.append(n("p", subtitle));
+        if (kind === "place" && token.address?.[lang])
+          copy.append(n("small", token.address[lang], "tour-clue-address"));
+        if (kind === "place")
+          copy.append(
+            btn(
+              T("在地圖上查看", "View on map"),
+              () => {
+                selectedPlaceId = token.id;
+                go(10);
+              },
+              "openHint",
+            ),
+          );
+        else copy.append(clueActions(token));
+        if (token.image) card.append(clueImage(token));
+        else
+          copy.insertBefore(
+            n(
+              "small",
+              T(
+                "暫未收錄可確認的劇照",
+                "A verified still is not yet available",
+              ),
+              "tour-clue-address",
+            ),
+            copy.lastChild,
+          );
+        card.append(copy);
+        host.append(card);
+      }
+      return;
+    }
+    const token = get(kind, selectedClue);
+    if (!token) return;
+    set(
+      "filmTitle",
+      T(
+        "循著" + name(token) + "走進電影",
+        "Follow " + name(token) + " into film",
+      ),
+    );
+    set(
+      "filmIntro",
+      kind === "place"
+        ? T(
+            "從今天的街道，回到銀幕留下的畫面。",
+            "From the street today, return to the image left on screen.",
+          )
+        : T(
+            "畫面停在這裡，故事才剛開始。",
+            "The image pauses here. The story is just beginning.",
+          ),
+    );
+    const reason =
+      kind === "place"
+        ? token.body?.[lang]
+        : token.note?.[lang === "zh" ? 0 : 1];
+    const host = el("films");
+    host.replaceChildren();
+    for (const id of token.films) {
+      const index = DATA.films.findIndex((film) => film.id === id);
+      if (index < 0) continue;
+      const film = DATA.films[index],
+        card = n("article", undefined, "filmCard"),
+        image = n("img"),
+        copy = n("div");
+      image.src = "" + MOVIES[index].img;
+      image.alt = tr(film.title);
+      copy.append(
+        n("span", String(film.year), "match"),
+        n("h3", tr(film.title)),
+      );
+      if (reason) copy.append(n("p", reason));
+      copy.append(
+        btn(
+          T("查看影片", "View film"),
+          () => openClueFilm(token, index, keepClue),
+          "openHint",
+        ),
+      );
+      card.append(image, copy);
+      host.append(card);
+    }
+  };
+  let dossierMode = "archive";
+  function mountDossier() {
+    const target = el("pickImageBtn"),
+      actions = target.closest(".spotlightActions");
+    const touring = dossierMode === "tour";
+    actions.hidden = !touring;
+    el("dossierEyebrow").textContent = touring
+      ? T("記憶漫遊", "Memory tour")
+      : T("影片庫", "Film library");
+    const back = el("backFilms");
+    back.textContent = touring
+      ? T("返回上一步", "Back to previous step")
+      : T("返回檔案", "Back to archive");
+    back.onclick = () => el("globalBack").click();
+    const trace = window.HKMemoryTrace;
+    const token =
+      touring && trace?.film === DATA.films[film]?.id
+        ? get(trace.category, trace.token)
+        : null;
+    const summary = el("dossierClue");
+    summary.hidden = !token;
+    summary.textContent = token
+      ? T("已加入明信片 · ", "Added to your postcard · ") + name(token)
+      : "";
+    if (touring) {
+      target.textContent = T("挑選明信片劇照", "Choose a postcard still");
+      target.onclick = () => go(5);
+    }
+  }
+  chooseObject = function (i) {
+    object = i;
+    route = routeKinds[i];
+    selectedGroup = null;
+    selectedClue = null;
+    selectedPlaceId = undefined;
+    window.HKMemoryTrace = null;
+    go(12);
+  };
+  for (const id of ["backObjects", "backClues"])
+    el(id).onclick = () => el("globalBack").click();
+  const oldChoose = chooseFilm;
+  chooseFilm = function (i) {
+    dossierMode = [2, 3, 10].includes(stage) ? "tour" : "archive";
+    if (dossierMode === "archive") window.HKMemoryTrace = null;
+    el("scene4").dataset.mode = dossierMode;
+    oldChoose(i);
+  };
+  const oldRestart = restart;
+  restart = function () {
+    route = null;
+    oldRestart();
+  };
+  el("backDossier").addEventListener(
+    "click",
+    (e) => {
+      e.stopImmediatePropagation();
+      el("globalBack").click();
+    },
+    true,
+  );
+  const oldRender = render;
+  render = function () {
+    if (map) {
+      map.remove();
+      map = null;
+    }
+    oldRender();
+    if (stage === 0) {
+      window.HKMemoryTrace = null;
+      route = null;
+      selectedClue = null;
+      set(
+        "tourHowToTitle",
+        T("做一張你的電影明信片", "Make your own film postcard"),
+      );
+      set(
+        "tourHowToText",
+        T(
+          "從取景地、角色或物件出發，循著線索看一部電影。選一張劇照，寫下你想留下的片段。",
+          "Start with a filming location, a character or an object and follow it into a film. Choose a still and write down the moment you want to keep.",
+        ),
+      );
+    }
+    if (stage === 12) renderClueGroups();
+    if (stage === 10) renderMappedPlace(get("place", selectedPlaceId));
+    if (stage === 4) mountDossier();
+  };
+  render();
+})();
+
+</script>
+<script>
+(() => {
+  "use strict";
+  const T = (z, e) => (lang === "zh" ? z : e);
+  const n = (tag, text, cls) => {
+    const x = document.createElement(tag);
+    if (text !== undefined) x.textContent = text;
+    if (cls) x.className = cls;
+    return x;
+  };
+  let category = "";
+  const labels = () => [
+    ["hub-films", T("電影", "Films")],
+    ["hub-places", T("地點", "Places")],
+    ["hub-people", T("人物", "People")],
+    ["hub-materials", T("資料與來源", "Materials and sources")],
+  ];
+  function showCategory(root, key) {
+    category = key;
+    root
+      .querySelectorAll(":scope > .hub-section")
+      .forEach((s) => (s.hidden = s.id !== key));
+    root
+      .querySelectorAll(".archive-category")
+      .forEach((b) =>
+        b.setAttribute("aria-pressed", String(b.dataset.target === key)),
+      );
+    const q = root.querySelector("#archiveSearch");
+    if (key === "hub-materials" && q?.value) {
+      const old = root.querySelector("#hub-filter-q");
+      old.value = q.value;
+      old.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+  }
+  function tidyArchive() {
+    const root = document.querySelector("#scene9 .archive-hub");
+    if (!root) return;
+    root.querySelector(".sceneTitle").textContent = T(
+      "查閱檔案",
+      "Explore the archive",
+    );
+    root.querySelector(".sectionIntro").textContent = T(
+      "選一類資料，或搜尋圖片與來源記錄。",
+      "Choose a collection, or search image and source records.",
+    );
+    root.querySelector(".hub-jumps")?.remove();
+    const nav = n("div", undefined, "archive-categories");
+    for (const [key, title] of labels()) {
+      const b = n("button", title, "outline archive-category");
+      b.dataset.target = key;
+      b.onclick = () => showCategory(root, key);
+      nav.append(b);
+    }
+    const search = n("form", undefined, "archive-search");
+    search.setAttribute("role", "search");
+    const label = n(
+      "label",
+      T("搜尋圖片與來源記錄", "Search image and source records"),
+    );
+    label.htmlFor = "archiveSearch";
+    const input = n("input");
+    input.id = "archiveSearch";
+    input.type = "search";
+    input.placeholder = T("電影名稱、地點或關鍵字", "Film, place or keyword");
+    const b = n("button", T("搜尋", "Search"), "outline");
+    b.type = "submit";
+    search.append(label, input, b);
+    search.onsubmit = (e) => {
+      e.preventDefault();
+      showCategory(root, "hub-materials");
+    };
+    root.querySelector(".sectionIntro").after(search, nav);
+    const about = root.querySelector("#hub-about");
+    if (about) {
+      const details = n("details", undefined, "archive-about");
+      details.append(
+        n("summary", T("關於項目與選片", "About the project and selection")),
+      );
+      about.hidden = false;
+      details.append(about);
+      root.append(details);
+    }
+    root.querySelector("#hub-routes")?.remove();
+    showCategory(root, category);
+  }
+  const placeAssets = {
+    wing: ["永利街", "Wing Lee Street", "wing-lee-2022.jpg"],
+    escalator: [
+      "中環半山扶梯",
+      "Central–Mid-Levels Escalators",
+      "escalator-2022.jpg",
+    ],
+    mansions: ["重慶大廈", "Chungking Mansions", "chungking-2022.jpg"],
+  };
+  function traceItems(t) {
+    const items = [];
+    if (t.category && t.token) {
+      const item = window.HKMemoryRoutes?.get(t.category, t.token);
+      if (item)
+        items.push({
+          title: item.name[lang] || item.name.en,
+          src: item.image,
+          crop: item.crop,
+          notes: [t.note || item.note?.[lang === "zh" ? 0 : 1]],
+        });
+      return items;
+    }
+    if (t.kind === "tin")
+      items.push({
+        title: T("鳳梨罐頭", "Pineapple tin"),
+        src: "HK11.jpg",
+        notes: [t.date, t.note],
+      });
+    if (t.kind === "shoe")
+      items.push({
+        title: T("羅記皮鞋店", "The Law family’s shoe shop"),
+        src: "HK39.jpg",
+        notes: [t.note],
+      });
+    const key =
+      t.place === "er" ? "wing" : t.place === "ce" ? "escalator" : t.place;
+    const place = Object.hasOwn(placeAssets, key) ? placeAssets[key] : null;
+    if (place)
+      items.push({
+        title: T(place[0], place[1]),
+        src: place[2],
+        notes: [t.placeNote || (t.kind === "place" ? t.note : "")],
+      });
+    return items;
+  }
+  function currentTrace() {
+    const t = window.HKMemoryTrace;
+    return t && t.film === DATA.films[film]?.id ? t : null;
+  }
+  window.getPostcardTrace = () => {
+    const t = currentTrace();
+    return t ? JSON.parse(JSON.stringify(t)) : null;
+  };
+  function tracePanel(t, cls) {
+    const panel = n("div", undefined, cls);
+    for (const item of traceItems(t)) {
+      const row = n(
+        "div",
+        undefined,
+        item.src ? "trace-photo-row" : "trace-text-row",
+      );
+      if (item.src) {
+        const img = n("img");
+        img.src = item.src;
+        img.alt = "";
+        img.loading = "lazy";
+        window.HKMemoryRoutes?.applyCrop(img, item.crop);
+        row.append(img);
+      }
+      const copy = n("div");
+      copy.append(n("strong", item.title));
+      for (const note of item.notes.filter(Boolean)) copy.append(n("p", note));
+      row.append(copy);
+      panel.append(row);
+    }
+    return panel.childElementCount ? panel : null;
+  }
+  function syncTrace() {
+    document
+      .querySelectorAll(".postMemoryTrace,.postTraceSummary,.postTraceBadge")
+      .forEach((e) => e.remove());
+    const trace = currentTrace();
+    if (!trace) return;
+    for (const id of ["postInner", "completeInner"]) {
+      const inner = el(id);
+      if (!inner) continue;
+      const panel = tracePanel(trace, "postTraceSummary");
+      if (!panel) continue;
+      const card = inner.closest(".postcard");
+      if (card) card.after(panel);
+    }
+  }
+  window.renderPostcardTrace = (t) =>
+    t ? tracePanel(t, "postTraceSummary archivedTrace") : null;
+  function traceLayout(ctx, width, t = currentTrace()) {
+    if (!t) return [];
+    const available = width - 140;
+    ctx.save();
+    ctx.font = "26px sans-serif";
+    const rows = traceItems(t).map((item) => {
+      const wrapped = item.notes
+        .filter(Boolean)
+        .flatMap((note) =>
+          lines(ctx, note, item.src ? available - 218 : available - 44),
+        );
+      return {
+        ...item,
+        wrapped,
+        height: Math.max(164, 82 + wrapped.length * 34),
+      };
+    });
+    ctx.restore();
+    return rows;
+  }
+  window.postcardTraceHeight = (ctx, width) =>
+    traceLayout(ctx, width).reduce((h, row) => h + row.height + 12, 0);
+  window.drawMemoryTrace = async function (ctx, width, y) {
+    const rows = traceLayout(ctx, width);
+    const photos = await Promise.all(
+      rows.map(
+        (row) =>
+          new Promise((resolve) => {
+            if (!row.src) {
+              resolve(null);
+              return;
+            }
+            const im = new Image();
+            const timeout = setTimeout(() => resolve(null), 2500);
+            im.onload = () => {
+              clearTimeout(timeout);
+              resolve(im);
+            };
+            im.onerror = () => {
+              clearTimeout(timeout);
+              resolve(null);
+            };
+            im.src = row.src;
+          }),
+      ),
+    );
+    ctx.save();
+    rows.forEach((row, i) => {
+      const im = photos[i];
+      ctx.fillStyle = "#dec294";
+      ctx.fillRect(70, y, width - 140, row.height);
+      if (im) {
+        const [left, top, right, bottom] = row.crop || [0, 0, 100, 100];
+        const sx = (left * im.width) / 100,
+          sy = (top * im.height) / 100;
+        const sw = ((right - left) * im.width) / 100,
+          sh = ((bottom - top) * im.height) / 100;
+        const scale = Math.min(160 / sw, 110 / sh),
+          w = sw * scale,
+          h = sh * scale;
+        ctx.drawImage(
+          im,
+          sx,
+          sy,
+          sw,
+          sh,
+          90 + (160 - w) / 2,
+          y + (row.height - h) / 2,
+          w,
+          h,
+        );
+      }
+      ctx.fillStyle = "#543c2b";
+      ctx.font = "bold 31px sans-serif";
+      ctx.fillText(row.title, im ? 274 : 92, y + 56);
+      ctx.font = "26px sans-serif";
+      row.wrapped.forEach((line, j) =>
+        ctx.fillText(line, im ? 274 : 92, y + 96 + j * 34),
+      );
+      y += row.height + 12;
+    });
+    ctx.restore();
+  };
+  const baseRender = render;
+  render = function () {
+    baseRender();
+    set("coverArchive", T("查閱檔案", "Explore the archive"));
+    set("headerArchive", T("查閱檔案", "Archive"));
+    el("headerArchive").setAttribute("aria-label", T("查閱檔案", "Archive"));
+    if (stage === 9) tidyArchive();
+    if (stage === 6 || stage === 7) syncTrace();
+  };
+  const baseUpdate = updateCard;
+  updateCard = function () {
+    baseUpdate();
+    syncTrace();
+  };
+  const baseComplete = syncCompleted;
+  syncCompleted = function () {
+    baseComplete();
+    syncTrace();
+  };
+  const baseRestart = restart;
+  restart = function () {
+    window.HKMemoryTrace = null;
+    baseRestart();
+  };
+  const baseChoose = chooseFilm;
+  chooseFilm = function (i) {
+    if (window.HKMemoryTrace?.film !== DATA.films[i].id)
+      window.HKMemoryTrace = null;
+    baseChoose(i);
+  };
+  render();
+})();
+
+</script>
+<script src="./archive-08.js"></script>
+<script>
+/* REBUILT: offline map controls with an optional public Lands Department basemap. */
+(function () {
+  const tileRoot = "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz";
+  const tilePath = "/WGS84/{z}/{x}/{y}.png";
+
+  window.HKMountOptionalBasemap = function (
+    map,
+    host,
+    language,
+    withLabels = false,
+  ) {
+    const label = (zh, en) => (language === "zh" ? zh : en);
+    const mapBox = map.getContainer();
+    const controls = document.createElement("div");
+    const toggle = document.createElement("button");
+    const notice = document.createElement("p");
+    controls.className = "local-basemap-controls";
+    toggle.type = "button";
+    toggle.className = "outline";
+    toggle.setAttribute("aria-pressed", "false");
+    toggle.textContent = label("載入線上底圖", "Load online basemap");
+    notice.setAttribute("role", "status");
+    const offlineNotice = label(
+      "本機模式 · 地點標記與街景可用",
+      "Offline mode · Location markers and street photos are available",
+    );
+    notice.textContent = offlineNotice;
+    mapBox.classList.add("local-basemap-grid");
+    map.setMinZoom(10);
+    map.setMaxZoom(19);
+    controls.append(toggle, notice);
+    host.insertBefore(controls, mapBox);
+    let layers = [];
+
+    toggle.addEventListener("click", () => {
+      if (layers.length) {
+        for (const layer of layers) map.removeLayer(layer);
+        layers = [];
+        mapBox.classList.add("local-basemap-grid");
+        toggle.setAttribute("aria-pressed", "false");
+        toggle.textContent = label("載入線上底圖", "Load online basemap");
+        notice.textContent = offlineNotice;
+        return;
+      }
+
+      const basemap = window.L.tileLayer(`${tileRoot}/basemap${tilePath}`, {
+        className: "memory-base-tiles",
+        maxZoom: 19,
+        minZoom: 10,
+        attribution:
+          '<img src="landsd-logo.jpg" height="24" alt="Lands Department"> © HKSARG · <a href="https://www.landsd.gov.hk/">' +
+          label("香港地政總署", "Hong Kong Lands Department") +
+          "</a>",
+      });
+      layers = [basemap];
+      if (withLabels) {
+        const pane =
+          map.getPane("memoryLabels") || map.createPane("memoryLabels");
+        pane.style.zIndex = "350";
+        pane.style.pointerEvents = "none";
+        layers.push(
+          window.L.tileLayer(
+            `${tileRoot}/label/hk/${language === "zh" ? "tc" : "en"}${tilePath}`,
+            {
+              pane: "memoryLabels",
+              maxZoom: 19,
+              minZoom: 10,
+            },
+          ),
+        );
+      }
+      basemap.on("tileerror", () => {
+        notice.textContent = label(
+          "線上底圖暫時未能載入。",
+          "The online basemap is temporarily unavailable.",
+        );
+      });
+      basemap.on("tileload", () => {
+        notice.textContent = label(
+          "線上底圖 · 香港地政總署",
+          "Online basemap · Hong Kong Lands Department",
+        );
+      });
+      toggle.setAttribute("aria-pressed", "true");
+      toggle.textContent = label("關閉線上底圖", "Turn off online basemap");
+      notice.textContent = label(
+        "正在載入線上底圖…",
+        "Loading the online basemap…",
+      );
+      for (const layer of layers) layer.addTo(map);
+    });
+  };
+})();
+
+</script>
+<script>
+(() => {
+  "use strict";
+  const monthlyProgrammes = [
+    {
+      title: ["在城市裡尋找位置", "Finding a place in the city"],
+      intro: [
+        "街頭擦肩的陌生人、屋邨裡的少年、借用別人身份的臥底。三部電影從不同位置看香港，也各自問起一個人如何在城中安身。",
+        "Passing strangers, teenagers on a housing estate, undercover officers living under borrowed identities. Three films look at Hong Kong from different positions and ask how a person makes a place in the city.",
+      ],
+      films: [
+        [
+          "ce",
+          "快餐店和扶梯上的擦肩，讓陌生人的生活短暫交疊。",
+          "A takeaway counter and an escalator bring strangers’ lives briefly into contact.",
+        ],
+        [
+          "mh",
+          "球場、樓梯和屋邨走廊，圈出少年每天活動的範圍，也讓他們對未來的想像有了具體形狀。",
+          "Courts, stairwells and corridors trace the teenagers’ daily routes and give shape to the futures they can imagine.",
+        ],
+        [
+          "ia",
+          "警察與黑幫各有一名臥底。兩人都必須把假身份過成日常，也都想知道自己還能回到哪裡。",
+          "The police and the triad each have a mole. Both men must live out a borrowed identity, and both wonder where they can return.",
+        ],
+      ],
+    },
+    {
+      title: ["一條街，怎樣成為家？", "How does a street become home?"],
+      intro: [
+        "從快餐店、豬籠城寨到永利街，看看電影如何用日常空間講述人與地方的關係。",
+        "From a snack bar and Pig Sty Alley to Wing Lee Street, see how everyday spaces shape our ties to a place.",
+      ],
+      films: [
+        [
+          "ce",
+          "快餐店的日常往來，讓陌生人漸漸熟悉。",
+          "A snack bar turns strangers into familiar faces.",
+        ],
+        [
+          "kh",
+          "豬籠城寨把鄰里、工作與共同生活放進同一個空間。",
+          "Pig Sty Alley brings neighbours, work and shared life together.",
+        ],
+        [
+          "er",
+          "從一家鞋店回望永利街的家庭生活。",
+          "A shoe shop opens onto family life on Wing Lee Street.",
+        ],
+      ],
+    },
+    {
+      title: [
+        "電影的節奏，如何留在記憶裡？",
+        "How does a film’s rhythm stay with us?",
+      ],
+      intro: [
+        "流行歌曲、通訊聲和武打的停頓，讓觀眾從聲音和動作記住香港電影。",
+        "Pop songs, the sounds of communication and pauses in a fight help us remember Hong Kong cinema through sound and movement.",
+      ],
+      films: [
+        [
+          "ce",
+          "反覆響起的歌曲，替短暫相遇留下節奏。",
+          "Recurring songs give fleeting encounters a rhythm.",
+        ],
+        [
+          "ia",
+          "聲音和停頓，讓未說出口的秘密變得可感。",
+          "Sound and pauses make unspoken secrets palpable.",
+        ],
+        [
+          "kh",
+          "武打的加速與停頓，把身體動作變成喜劇。",
+          "Acceleration and pauses turn martial-arts movement into comedy.",
+        ],
+      ],
+    },
+  ];
+  window.HKMonthlyProgramme = () => {
+    const date = new Date();
+    const parts = new Intl.DateTimeFormat("en", {
+      timeZone: "Asia/Hong_Kong",
+      year: "numeric",
+      month: "numeric",
+    }).formatToParts(date);
+    const year = Number(parts.find((p) => p.type === "year").value),
+      month = Number(parts.find((p) => p.type === "month").value);
+    const offset = (year - 2026) * 12 + month - 11,
+      index =
+        ((offset % monthlyProgrammes.length) + monthlyProgrammes.length) %
+        monthlyProgrammes.length;
+    return {
+      ...monthlyProgrammes[index],
+      key: year + "-" + String(month).padStart(2, "0"),
+      date,
+      index,
+    };
+  };
+})();
+
+</script>
+<script>
+/* Public discussion prompts and categories restored from the original site.
+ * Shared notes persist on this Site; older browser notes are offered as drafts.
+ */
+(() => {
+  "use strict";
+
+  const notePrefix = "hk-rebuilt:discussion-note:";
+  const noteLimit = 1600;
+  const categoryNames = {
+    people: ["人物專題", "People profiles"],
+    details: ["電影細讀", "Close readings"],
+    versions: ["製作與版本", "Production & editions"],
+    city: ["城市空間", "City spaces"],
+  };
+  const topicCategories = {
+    ce: ["details", "city"],
+    mh: ["details", "versions"],
+    ia: ["details", "versions"],
+    kh: ["details", "city"],
+    er: ["details", "city"],
+  };
+  const topicTitles = {
+    "ce-0": [
+      "鳳梨罐頭為甚麼都要五月一日到期？",
+      "Why do all the pineapple tins expire on 1 May?",
+    ],
+    "ia-1": [
+      "兩個結局，你覺得哪一個更符合劉健明？",
+      "Which ending feels truer to Lau Kin-ming?",
+    ],
+  };
+  const topicImages = {
+    "ce-1": "chungking-2022.jpg",
+    "mh-1": "HK23.jpeg",
+    "ia-1": "HK29.webp",
+    "er-1": "wing-lee-2022.jpg",
+  };
+  const monthlyQuestions = [
+    [
+      "哪一個畫面，讓你想到自己在城市裡的位置？",
+      "Which image makes you think about your own place in the city?",
+    ],
+    [
+      "哪一處空間讓你想到「家」？你是怎麼認出它的？",
+      "Which space makes you think of home, and what makes it feel familiar?",
+    ],
+    [
+      "哪一段聲音或動作，你離開銀幕以後還記得？",
+      "Which sound or movement stayed with you after the film ended?",
+    ],
+  ];
+  let previousFilm = "";
+  let activeCategory = "";
+  let activeFilm = "";
+  let renderGeneration = 0;
+  let sessionRequest;
+
+  const translate = (zh, en) => (lang === "zh" ? zh : en);
+  const filmById = (id) => DATA.films.find((film) => film.id === id);
+  const filmName = (id) => tr(filmById(id)?.title);
+
+  function element(tag, content, className) {
+    const node = document.createElement(tag);
+    if (content !== undefined) node.textContent = content;
+    if (className) node.className = className;
+    return node;
+  }
+
+  function button(text, onClick, className = "outline") {
+    const node = element("button", text, className);
+    node.type = "button";
+    node.addEventListener("click", onClick);
+    return node;
+  }
+
+  function image(path, className) {
+    if (
+      typeof path !== "string" ||
+      !/^[\w.-]+\.(?:png|jpeg|jpg|webp)$/i.test(path) ||
+      path.split("/").includes("..")
+    )
+      return null;
+    const node = element("img", undefined, className);
+    node.src = "" + path.replace(/^\//, "");
+    node.alt = "";
+    node.loading = "lazy";
+    return node;
+  }
+
+  function labeledSelect(id, labelText, choices, selected) {
+    const group = element("div");
+    const label = element("label", labelText);
+    const field = element("select");
+    label.htmlFor = field.id = id;
+    for (const [value, label] of choices) field.add(new Option(label, value));
+    field.value = selected;
+    group.append(label, field);
+    return { group, field };
+  }
+
+  function readNotes(scope) {
+    const prefix = notePrefix + scope + ":";
+    const notes = [];
+    for (const key of Object.keys(localStorage)) {
+      if (!key.startsWith(prefix)) continue;
+      try {
+        const note = JSON.parse(localStorage.getItem(key));
+        if (
+          typeof note?.words === "string" &&
+          Number.isFinite(note.createdAt) &&
+          Math.abs(note.createdAt) <= 8.64e15
+        ) {
+          notes.push({ key, words: note.words, createdAt: note.createdAt });
+        }
+      } catch {
+        continue;
+      }
+    }
+    return notes.sort((left, right) => right.createdAt - left.createdAt);
+  }
+
+  async function notesAPI(path, options = {}) {
+    const response = await fetch("/api/community/" + path, {
+      credentials: "same-origin",
+      cache: "no-store",
+      ...options,
+      headers:
+        options.body && !(options.body instanceof FormData)
+          ? { "Content-Type": "application/json" }
+          : undefined,
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      const error = new Error(data.error || "Request failed");
+      error.status = response.status;
+      throw error;
+    }
+    return data;
+  }
+
+  function mountNotes(
+    formHost,
+    notesHost,
+    scope,
+    { label, saveLabel, empty, monthly = false, filter },
+  ) {
+    const link = document.createElement('a');
+    link.href = "https://hk-cinema-memory-tour-replica.rita-zheng.chatgpt.site/?lang="+lang+"#archive/discussions";
+    link.textContent = translate('前往原站閱讀和參與討論 ↗','Read and join community discussions on the original site ↗');
+    link.className='outline';link.target='_blank';link.rel='noopener noreferrer';
+    formHost.append(link);
+  }
+  function editorialTopics(entries) {
+    return Object.entries(entries).flatMap(([film, rows]) =>
+      rows.map((row, index) => {
+        const id = `${film}-${index}`;
+        const asset = window.HK_ARCHIVE.images.items.find(
+          (item) => item.catalogue_id === row[4],
+        );
+        return {
+          id,
+          film,
+          category: topicCategories[film]?.[index] || "details",
+          title: translate(...(topicTitles[id] || row.slice(0, 2))),
+          words: translate(row[2], row[3]),
+          image: topicImages[id] || row[5] || asset?.src,
+          source: row[6],
+          url: row[7],
+        };
+      }),
+    );
+  }
+
+  function renderMonthly(panel, openFilm, focusMonthly) {
+    const programme = window.HKMonthlyProgramme();
+    const month = new Intl.DateTimeFormat(lang === "zh" ? "zh-HK" : "en-GB", {
+      timeZone: "Asia/Hong_Kong",
+      year: "numeric",
+      month: "long",
+    }).format(programme.date);
+    const heading = element(
+      "h4",
+      translate("本月專題討論", "Monthly featured discussion"),
+      "monthly-section-title",
+    );
+    heading.id = "monthly-section-title";
+    const board = element("section", undefined, "monthly-discussion-board");
+    board.id = "monthly-discussion";
+    board.tabIndex = -1;
+    board.setAttribute("aria-labelledby", heading.id);
+    const hero = element("div", undefined, "monthly-discussion-hero");
+    const coverIndex = DATA.films.findIndex(
+      (film) => film.id === programme.films[0]?.[0],
+    );
+    const cover = image(
+      MOVIES[coverIndex] && "" + MOVIES[coverIndex].img,
+      "monthly-discussion-image",
+    );
+    if (cover) hero.append(cover);
+    const copy = element("div", undefined, "monthly-discussion-note");
+    const title = element("h4", translate(...programme.title));
+    title.id = "monthly-discussion-title";
+    copy.append(
+      element("p", month, "about-eyebrow"),
+      title,
+      element("p", translate(...programme.intro)),
+    );
+    const prompt = element("div", undefined, "monthly-discussion-prompt");
+    prompt.append(
+      element(
+        "span",
+        translate("觀影後的一問", "A question after the film"),
+        "monthly-note-label",
+      ),
+      element("p", translate(...monthlyQuestions[programme.index])),
+    );
+    const composer = element("div", undefined, "monthly-composer");
+    composer.id = "monthly-note-composer";
+    composer.hidden = true;
+    const toggle = button(translate("寫一張便箋", "Write a note"), () => {
+      composer.hidden = !composer.hidden;
+      toggle.setAttribute("aria-expanded", String(!composer.hidden));
+      toggle.textContent = composer.hidden
+        ? translate("寫一張便箋", "Write a note")
+        : translate("收起便箋欄", "Close note form");
+      if (!composer.hidden) composer.querySelector("textarea").focus();
+    });
+    toggle.setAttribute("aria-controls", composer.id);
+    toggle.setAttribute("aria-expanded", "false");
+    prompt.append(toggle);
+    hero.append(copy, prompt);
+    const wall = element("div", undefined, "monthly-clipboard");
+    const notes = element("ul", undefined, "monthly-discussion-replies");
+    const wallTitle = element(
+      "h5",
+      translate("本月觀影手記", "This month’s viewing notes"),
+    );
+    wallTitle.id = "monthly-clipboard-title";
+    notes.setAttribute("aria-labelledby", wallTitle.id);
+    wall.append(wallTitle, notes);
+    const films = element("div", undefined, "monthly-discussion-films");
+    films.append(element("h5", translate("本月選片", "This month’s films")));
+    const links = element("div", undefined, "room-links");
+    for (const [id, zh, en] of programme.films) {
+      const link = button(filmName(id), () => openFilm(id), "room-text-button");
+      link.title = translate(zh, en);
+      links.append(link);
+    }
+    films.append(links);
+    mountNotes(composer, notes, () => "month:" + programme.key, {
+      label: translate("便箋內容", "Your note"),
+      saveLabel: translate("發表本月便箋", "Publish monthly note"),
+      empty: translate(
+        "還沒有便箋。可以先留下一個你記得的畫面。",
+        "No notes yet. Leave one with an image you remember.",
+      ),
+      monthly: true,
+    });
+    board.append(hero, films, composer, wall);
+    panel.append(heading, board);
+    if (focusMonthly)
+      requestAnimationFrame(() => {
+        if (!board.isConnected) return;
+        board.focus({ preventScroll: true });
+        heading.scrollIntoView({ block: "start" });
+      });
+  }
+
+  function topicMedia(topic, className = "discussion-attachment") {
+    if (
+      !/^user-[0-9a-f-]{36}$/i.test(topic.id || "") ||
+      topic.mediaUrl !== "/api/community/topic-media?id=" + topic.id
+    )
+      return null;
+    const video = ["video/mp4", "video/webm"].includes(topic.mediaType);
+    if (
+      !video &&
+      !["image/jpeg", "image/png", "image/webp"].includes(topic.mediaType)
+    )
+      return null;
+    const media = element(video ? "video" : "img", undefined, className);
+    media.src = topic.mediaUrl;
+    if (video) {
+      media.controls = true;
+      media.playsInline = true;
+      media.preload = "metadata";
+    } else {
+      media.alt = translate("話題附件", "Topic attachment");
+      media.loading = "lazy";
+    }
+    return media;
+  }
+
+  function mountTopicSubmission(host, changed) {
+    const generation = renderGeneration;
+    const language = lang;
+    const t = (zh, en) => (language === "zh" ? zh : en);
+    const active = () => generation === renderGeneration && host.isConnected;
+    const details = element("details", undefined, "discussion-create");
+    details.append(element("summary", t("發起話題", "Start a topic")));
+    const form = element(
+      "form",
+      undefined,
+      "discussion-form topic-create-form",
+    );
+    const category = labeledSelect(
+      "new-topic-category",
+      t("分類", "Category"),
+      Object.entries(categoryNames).map(([id, labels]) => [id, t(...labels)]),
+      "details",
+    );
+    category.field.name = "category";
+    const fields = {};
+    form.append(category.group);
+    for (const [key, zh, en, limit] of [
+      ["name", "署名", "Name", 60],
+      ["title", "話題標題", "Title", 100],
+      ["words", "話題內容", "Message", 1600],
+    ]) {
+      const label = element("label", t(zh, en));
+      const field = element(key === "words" ? "textarea" : "input");
+      field.name = key;
+      field.required = true;
+      field.maxLength = limit;
+      if (key === "words") field.rows = 6;
+      label.append(field);
+      form.append(label);
+      fields[key] = field;
+    }
+    const fileLabel = element(
+      "label",
+      t("圖片或影片（選填）", "Image or video (optional)"),
+    );
+    const attachment = element("input");
+    attachment.type = "file";
+    attachment.name = "attachment";
+    attachment.accept = "image/jpeg,image/png,image/webp,video/mp4,video/webm";
+    const hint = element(
+      "small",
+      t(
+        "可附一個檔案。JPG、PNG、WebP 上限 5 MB，MP4、WebM 上限 15 MB。",
+        "Attach one file. JPG, PNG or WebP up to 5 MB; MP4 or WebM up to 15 MB.",
+      ),
+    );
+    hint.id = "new-topic-file-hint";
+    attachment.setAttribute("aria-describedby", hint.id);
+    fileLabel.append(attachment, hint);
+    const visibility = element(
+      "p",
+      t(
+        "話題及附件經管理員審核通過後，所有可進入此網站的訪客都能閱讀。",
+        "After administrator approval, your topic and attachment are visible to everyone who can visit this Site.",
+      ),
+      "topic-visibility",
+    );
+    const send = element(
+      "button",
+      t("送交管理員審核", "Send to administrator for review"),
+      "outline",
+    );
+    send.type = "submit";
+    send.disabled = true;
+    const status = element("p", "", "discussion-status");
+    status.setAttribute("role", "status");
+    form.append(fileLabel, visibility, send, status);
+    details.append(form);
+    host.append(details);
+    const review = element(
+      "details",
+      undefined,
+      "topic-review-panel discussion-create",
+    );
+    review.append(
+      element("summary", t("待審核話題", "Topics awaiting review")),
+    );
+    const queue = element(
+      "div",
+      undefined,
+      "topic-review-list discussion-list",
+    );
+    review.append(queue);
+    let session = {};
+    let submission;
+    let busy = false;
+    let reviewRequest = 0;
+
+    function fileError() {
+      const file = attachment.files[0];
+      if (!file) return "";
+      const image = ["image/jpeg", "image/png", "image/webp"].includes(
+        file.type,
+      );
+      const video = ["video/mp4", "video/webm"].includes(file.type);
+      if (!image && !video)
+        return t(
+          "請選擇 JPG、PNG、WebP、MP4 或 WebM 檔案。",
+          "Choose a JPG, PNG, WebP, MP4 or WebM file.",
+        );
+      if (file.size > (image ? 5 : 15) * 1024 * 1024)
+        return t(
+          image ? "圖片不可超過 5 MB。" : "影片不可超過 15 MB。",
+          image
+            ? "Images must be 5 MB or smaller."
+            : "Videos must be 15 MB or smaller.",
+        );
+      return "";
+    }
+    attachment.addEventListener("change", () => {
+      attachment.setCustomValidity(fileError());
+      status.textContent = fileError();
+    });
+
+    async function loadQueue() {
+      if (!session.canModerate || !active()) return;
+      const request = ++reviewRequest;
+      queue.textContent = t("正在讀取…", "Loading…");
+      try {
+        const data = await notesAPI("topics?pending=1");
+        if (!active() || request !== reviewRequest) return;
+        queue.replaceChildren();
+        if (!data.topics.length)
+          queue.append(
+            element("p", t("暫無待審核話題。", "No topics awaiting review.")),
+          );
+        for (const topic of data.topics) {
+          const card = element(
+            "article",
+            undefined,
+            "discussion-thread topic-review-card",
+          );
+          card.append(
+            element(
+              "small",
+              t(...categoryNames[topic.category]) + " · " + topic.name,
+            ),
+            element("h4", topic.title),
+            element("p", topic.words),
+          );
+          const media = topicMedia(topic);
+          if (media) card.append(media);
+          const actions = element("div", undefined, "topic-review-actions");
+          const result = element("p", "", "discussion-status");
+          result.setAttribute("role", "status");
+          for (const [action, zh, en] of [
+            ["approve", "通過審核", "Approve"],
+            ["reject", "不予發表", "Reject"],
+          ]) {
+            actions.append(
+              button(t(zh, en), async () => {
+                const buttons = [...actions.querySelectorAll("button")];
+                buttons.forEach((node) => (node.disabled = true));
+                try {
+                  await notesAPI("topics", {
+                    method: "PATCH",
+                    body: JSON.stringify({ id: topic.id, action }),
+                  });
+                  if (!active()) return;
+                  await Promise.all([loadQueue(), changed()]);
+                } catch (error) {
+                  if (active()) result.textContent = error.message;
+                } finally {
+                  buttons.forEach((node) => (node.disabled = false));
+                }
+              }),
+            );
+          }
+          card.append(actions, result);
+          queue.append(card);
+        }
+      } catch (error) {
+        if (!active() || request !== reviewRequest) return;
+        queue.replaceChildren(
+          element(
+            "p",
+            t(
+              "未能讀取待審核話題，請重試。",
+              "Could not load the review queue. Please retry.",
+            ),
+          ),
+          button(t("重試", "Retry"), loadQueue),
+        );
+      }
+    }
+    sessionRequest.then((data) => {
+      if (!active()) return;
+      session = data;
+      send.disabled = !data.signedIn;
+      if (data.unavailable)
+        status.textContent = t(
+          "暫時未能連線，請重新整理後再試。",
+          "The service is unavailable. Refresh and try again.",
+        );
+      else if (!data.signedIn) {
+        status.textContent = t(
+          "請先登入以發起話題。",
+          "Sign in to start a topic.",
+        );
+        const login = element("a", t("登入", "Sign in"));
+        login.href =
+          "/signin-with-chatgpt?return_to=" +
+          encodeURIComponent(
+            location.pathname + location.search + location.hash,
+          );
+        form.append(login);
+      }
+      if (data.canModerate) {
+        host.append(review);
+        loadQueue();
+      }
+    });
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (busy || !session.signedIn) return;
+      attachment.setCustomValidity(fileError());
+      if (!form.reportValidity()) return;
+      if (Object.values(fields).some((field) => !field.value.trim())) {
+        status.textContent = t(
+          "請填寫署名、標題及內容。",
+          "Enter your name, title and message.",
+        );
+        return;
+      }
+      const file = attachment.files[0];
+      const fingerprint = JSON.stringify([
+        category.field.value,
+        ...Object.values(fields).map((field) => field.value.trim()),
+        file ? [file.name, file.size, file.type, file.lastModified] : null,
+      ]);
+      if (submission?.fingerprint !== fingerprint)
+        submission = { fingerprint, id: "user-" + crypto.randomUUID() };
+      const data = new FormData();
+      data.set("id", submission.id);
+      data.set("category", category.field.value);
+      Object.entries(fields).forEach(([key, field]) =>
+        data.set(key, field.value.trim()),
+      );
+      if (file) data.set("attachment", file);
+      busy = true;
+      send.disabled = true;
+      status.textContent = t("正在送交…", "Sending…");
+      try {
+        await notesAPI("topics", { method: "POST", body: data });
+        if (!active()) return;
+        form.reset();
+        category.field.value = "details";
+        attachment.setCustomValidity("");
+        submission = null;
+        status.textContent = t(
+          "話題已送交管理員審核，通過後會顯示在話題列表。",
+          "Your topic has been sent for administrator review.",
+        );
+        await loadQueue();
+      } catch (error) {
+        if (active())
+          status.textContent =
+            error.status === 401
+              ? t(
+                  "登入已失效，請重新登入後再試。",
+                  "Your session has expired. Sign in and try again.",
+                )
+              : error.message;
+      } finally {
+        busy = false;
+        if (active()) send.disabled = !session.signedIn;
+      }
+    });
+  }
+
+  function renderLounge(panel, entries, openPerson, openTopic) {
+    const lounge = element("section", undefined, "standing-discussions");
+    const heading = element("h4", translate("映後茶座", "The Cinema Lounge"));
+    heading.id = "standing-discussions-title";
+    lounge.setAttribute("aria-labelledby", heading.id);
+    const filters = element(
+      "div",
+      undefined,
+      "catalog-panel discussion-filter-panel",
+    );
+    const controls = element("div", undefined, "catalog-controls");
+    const category = labeledSelect(
+      "discussion-category",
+      translate("分類", "Category"),
+      [
+        ["", translate("所有分類", "All categories")],
+        ...Object.entries(categoryNames).map(([id, name]) => [
+          id,
+          translate(...name),
+        ]),
+      ],
+      activeCategory,
+    );
+    const films = labeledSelect(
+      "discussion-related-film",
+      translate("相關影片", "Related film"),
+      [
+        ["", translate("全部影片", "All films")],
+        ...DATA.films.map((item) => [item.id, tr(item.title)]),
+      ],
+      activeFilm,
+    );
+    const list = element("div", undefined, "discussion-list");
+    const clear = button(translate("清除篩選", "Clear filters"), () => {
+      category.field.value = films.field.value = "";
+      showTopics();
+    });
+    function showTopics() {
+      activeCategory = category.field.value;
+      activeFilm = films.field.value;
+      const matching = entries.filter(
+        (row) =>
+          (!activeCategory || row.category === activeCategory) &&
+          (!activeFilm ||
+            row.film === activeFilm ||
+            row.films?.includes(activeFilm)),
+      );
+      list.replaceChildren(
+        ...matching.map((row) => {
+          const card = element(
+            "article",
+            undefined,
+            "discussion-thread discussion-result",
+          );
+          const cover =
+            image(row.image) ||
+            (row.mediaType?.startsWith("image/") ? topicMedia(row) : null);
+          if (cover) card.append(cover);
+          const copy = element("div");
+          const info = [
+            translate(...categoryNames[row.category]),
+            row.name || filmName(row.film),
+          ]
+            .filter(Boolean)
+            .join(" · ");
+          copy.append(element("small", info), element("h4", row.title));
+          if (row.words)
+            copy.append(
+              element(
+                "p",
+                row.words.length > 115
+                  ? row.words.slice(0, 115) + "…"
+                  : row.words,
+              ),
+            );
+          const label = row.person
+            ? translate("閱讀專題", "Read profile")
+            : translate("查看話題", "Read topic");
+          card.append(
+            copy,
+            button(label, () =>
+              row.person ? openPerson(row.person) : openTopic(row.id),
+            ),
+          );
+          return card;
+        }),
+      );
+      if (!matching.length)
+        list.append(
+          element(
+            "p",
+            translate("沒有符合條件的專題。", "No matching discussions."),
+          ),
+        );
+    }
+    for (const filter of [category, films])
+      filter.field.addEventListener("change", showTopics);
+    controls.append(category.group, films.group, clear);
+    filters.append(controls);
+    lounge.append(heading);
+    const topicStatus = element("div", undefined, "topic-list-status");
+    let publicRequest = 0;
+    const generation = renderGeneration;
+    async function loadPublicTopics() {
+      const request = ++publicRequest;
+      try {
+        const data = await notesAPI("topics");
+        if (
+          generation !== renderGeneration ||
+          !lounge.isConnected ||
+          request !== publicRequest
+        )
+          return;
+        entries = [
+          ...entries.filter((row) => !row.id?.startsWith("user-")),
+          ...data.topics,
+        ];
+        topicStatus.replaceChildren();
+        showTopics();
+      } catch {
+        if (
+          generation !== renderGeneration ||
+          !lounge.isConnected ||
+          request !== publicRequest
+        )
+          return;
+        topicStatus.replaceChildren(
+          element(
+            "p",
+            translate(
+              "暫時未能讀取訪客話題。",
+              "Visitor topics could not be loaded.",
+            ),
+          ),
+          button(translate("重試", "Retry"), loadPublicTopics),
+        );
+      }
+    }
+    
+    lounge.append(filters, topicStatus, list);
+    panel.append(lounge);
+    showTopics();
+
+  }
+
+  function renderTopic(panel, topic, backToTopics, openFilm) {
+    panel.append(
+      button(
+        translate("返回話題列表", "Back to topics"),
+        backToTopics,
+        "room-back discussion-back",
+      ),
+    );
+    const card = element("article", undefined, "discussion-thread");
+    const title = element("h4", topic.title);
+    title.tabIndex = -1;
+    const cover =
+      image(topic.image, "discussion-attachment") || topicMedia(topic);
+    card.append(element("small", topic.name || filmName(topic.film)), title);
+    if (cover) card.append(cover);
+    card.append(element("p", topic.words));
+    const links = element("div", undefined, "room-links");
+    if (topic.url?.startsWith("https://")) {
+      const source = element(
+        "a",
+        topic.source || translate("查看來源", "View source"),
+      );
+      source.href = topic.url;
+      source.target = "_blank";
+      source.rel = "noopener noreferrer";
+      links.append(source);
+    }
+    if (topic.film)
+      links.append(
+        button(
+          translate("進入電影專題", "Open film dossier"),
+          () => openFilm(topic.film),
+          "room-text-button",
+        ),
+      );
+    card.append(links);
+    if (topic.id.startsWith("user-")) {
+      sessionRequest.then((session) => {
+        if (!card.isConnected || (!topic.own && !session.canModerate)) return;
+        const status = element("p", "", "discussion-status");
+        status.setAttribute("role", "status");
+        const remove = button(
+          translate("刪除話題", "Delete topic"),
+          async () => {
+            remove.disabled = true;
+            try {
+              await notesAPI("topics?id=" + encodeURIComponent(topic.id), {
+                method: "DELETE",
+              });
+              if (card.isConnected) backToTopics();
+            } catch (error) {
+              if (card.isConnected) status.textContent = error.message;
+              remove.disabled = false;
+            }
+          },
+        );
+        links.append(remove, status);
+      });
+    }
+    const notesSection = element("section");
+    notesSection.append(element("h4", translate("話題手記", "Topic notes")));
+    const notes = element("div", undefined, "discussion-replies");
+    mountNotes(notesSection, notes, () => "topic:" + topic.id, {
+      label: translate("話題手記", "Topic note"),
+      saveLabel: translate("發表話題手記", "Publish topic note"),
+      empty: translate(
+        "這個話題暫無手記。",
+        "There are no notes for this topic yet.",
+      ),
+    });
+    notesSection.append(notes);
+    panel.append(card, notesSection);
+    requestAnimationFrame(() => {
+      if (title.isConnected) title.focus({ preventScroll: true });
+    });
+  }
+
+  function renderFilmNotes(panel) {
+    const section = element("section", undefined, "film-discussion-notes");
+    const title = element("h4", translate("觀影手記", "Viewing notes"));
+    title.id = "local-viewing-notes";
+    title.tabIndex = -1;
+    section.append(title);
+    const filter = labeledSelect(
+      "local-discussion-film",
+      translate("電影", "Film"),
+      DATA.films.map((item) => [item.id, tr(item.title)]),
+      previousFilm || DATA.films[0].id,
+    );
+    filter.field.addEventListener("change", () => {
+      previousFilm = filter.field.value;
+    });
+    const notes = element("div", undefined, "discussion-list");
+    mountNotes(section, notes, () => filter.field.value, {
+      label: translate("觀影手記", "Viewing note"),
+      saveLabel: translate("發表手記", "Publish note"),
+      empty: translate(
+        "這部電影暫無手記。",
+        "There are no notes for this film yet.",
+      ),
+      filter,
+    });
+    section.append(notes);
+    panel.append(section);
+  }
+
+  window.HKRenderDiscussions = (
+    host,
+    entries,
+    people,
+    openPerson,
+    { focusMonthly, topicId, backToTopics, openTopic, openFilm },
+  ) => {
+    renderGeneration += 1;
+    sessionRequest = Promise.resolve({signedIn:false,canModerate:false})
+      .then((data) => ({
+        signedIn: data.signedIn === true,
+        canModerate: data.canModerate === true,
+      }))
+      .catch(() => ({
+        signedIn: false,
+        canModerate: false,
+        unavailable: true,
+      }));
+    const topics = editorialTopics(entries);
+    const selected = topics.find((topic) => topic.id === topicId);
+    const panel = element("section", undefined, "discussion-panel");
+    const header = element("div", undefined, "discussion-heading");
+    header.append(
+      element("h3", translate("專題討論", "Discussions"), "room-heading"),
+    );
+    if (!selected && !topicId?.startsWith("user-"))
+      header.append(
+        button(
+          translate("觀影手記", "Viewing notes"),
+          () => {
+            const notes = panel.querySelector("#local-viewing-notes");
+            notes.focus({ preventScroll: true });
+            notes.scrollIntoView({ block: "start" });
+          },
+          "room-text-button",
+        ),
+      );
+    panel.append(
+      header,
+      element(
+        "p",
+        translate(
+          "已發表的手記會儲存在網站，所有可進入此網站的訪客都能閱讀。",
+          "Published notes are saved on this Site and can be read by everyone who can visit it.",
+        ),
+        "room-lead",
+      ),
+    );
+    host.append(panel);
+    if (topicId?.startsWith("user-")) {location.replace("https://hk-cinema-memory-tour-replica.rita-zheng.chatgpt.site/?lang="+lang+location.hash);return;
+      const generation = renderGeneration;
+      const loading = element(
+        "p",
+        translate("正在讀取話題…", "Loading topic…"),
+      );
+      panel.append(loading);
+      notesAPI("topics?id=" + encodeURIComponent(topicId))
+        .then((data) => {
+          if (generation !== renderGeneration || !panel.isConnected) return;
+          loading.remove();
+          if (data.item.status !== "approved") {
+            panel.append(
+              button(translate("返回話題列表", "Back to topics"), backToTopics),
+              element(
+                "p",
+                translate(
+                  "這個話題尚未通過審核。",
+                  "This topic has not been approved yet.",
+                ),
+              ),
+            );
+            return;
+          }
+          renderTopic(panel, data.item, backToTopics, openFilm);
+        })
+        .catch((error) => {
+          if (generation !== renderGeneration || !panel.isConnected) return;
+          loading.textContent =
+            error.status === 404
+              ? translate(
+                  "找不到這個話題，或話題尚未公開。",
+                  "This topic is unavailable or has not been published.",
+                )
+              : translate(
+                  "暫時未能讀取話題，請重試。",
+                  "Could not load this topic. Please try again.",
+                );
+          panel.append(
+            button(translate("返回話題列表", "Back to topics"), backToTopics),
+          );
+        });
+      return;
+    }
+    if (selected) {
+      renderTopic(panel, selected, backToTopics, openFilm);
+      return;
+    }
+    renderMonthly(panel, openFilm, focusMonthly);
+    const profiles = people.map((person) => ({
+      person: person.id,
+      category: "people",
+      films: person.films,
+      title: tr(person.name),
+      words: tr(person.profile?.intro || person.body),
+      image: person.portrait,
+    }));
+    renderLounge(panel, [...topics, ...profiles], openPerson, openTopic);
+    renderFilmNotes(panel);
+  };
+})();
+
+</script>
+<script src="./archive-12.js"></script>
+<script>
+(() => {
+  "use strict";
+  const T = (z, e) => (lang === "zh" ? z : e);
+  const n = (tag, text, cls) => {
+    const e = document.createElement(tag);
+    if (text !== undefined) e.textContent = text;
+    if (cls) e.className = cls;
+    return e;
+  };
+  const link = (text, url) => {
+    const a = n("a", text);
+    try {
+      const u = new URL(url, location.href);
+      if (!["https:", "http:"].includes(u.protocol)) return n("span", text);
+      a.href = u.href;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      return a;
+    } catch {
+      return n("span", text);
+    }
+  };
+  const exhibitionSources = [
+    [
+      {
+        zh: "香港電影與CEPA的政策資料",
+        en: "Hong Kong film policy under CEPA",
+      },
+      "https://www.info.gov.hk/gia/general/200805/21/P200805210143.htm",
+    ],
+    [
+      {
+        zh: "Performance and Postsocialism in Postmillennial China",
+        en: "Performance and Postsocialism in Postmillennial China",
+      },
+      "https://www.cambridge.org/core/elements/performance-and-postsocialism-in-postmillennial-china/F23B70C5F6A71209E8B2B2894F6F107F",
+    ],
+  ];
+  window.HKExhibitionMaterialReferences = exhibitionSources;
+  const scene = n("section", undefined, "scene");
+  scene.id = "scene11";
+  let inner = n("div", undefined, "sceneInner about-page");
+  scene.append(inner);
+  document.querySelector("main.theatre").append(scene);
+  let returnStage = 9;
+  function scrollToTotalMap() {
+    requestAnimationFrame(() =>
+      document.getElementById("about-map")?.scrollIntoView({ block: "start" }),
+    );
+  }
+  window.HKOpenTotalMap = () => {
+    if (location.hash !== "#about-map")
+      history.pushState(null, "", "#about-map");
+    if (stage !== 11) {
+      returnStage = stage;
+      go(11);
+    }
+    scrollToTotalMap();
+  };
+  window.HKOpenAbout = () => {
+    if (stage === 11) return;
+    returnStage = stage;
+    history.pushState(null, "", "#about");
+    go(11);
+  };
+  const introInner = inner;
+  let programmeKey = "";
+  let slideIndex = 0,
+    stopCarousel = () => {},
+    carouselPaused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function carousel(programme) {
+    stopCarousel();
+    const root = n("section", undefined, "cinema-carousel");
+    root.setAttribute("aria-labelledby", "monthly-programme-title");
+    const month = new Intl.DateTimeFormat(lang === "zh" ? "zh-HK" : "en-GB", {
+      timeZone: "Asia/Hong_Kong",
+      year: "numeric",
+      month: "long",
+    }).format(programme.date);
+    const heading = n("header", undefined, "monthly-programme");
+    const title = n("h2", T(...programme.title));
+    title.id = "monthly-programme-title";
+    heading.append(
+      n(
+        "p",
+        T("本月策展", "MONTHLY PROGRAMME") + " · " + month,
+        "about-eyebrow",
+      ),
+      title,
+      n("p", T(...programme.intro), "monthly-intro"),
+    );
+
+    const films = programme.films
+      .map(([id, zh, en]) => ({
+        index: DATA.films.findIndex((f) => f.id === id),
+        copy: T(zh, en),
+      }))
+      .filter((f) => f.index >= 0);
+    if (programmeKey !== programme.key) {
+      slideIndex = 0;
+      programmeKey = programme.key;
+    }
+    const slides = n("div", undefined, "cinema-slides");
+    const controls = n("div", undefined, "cinema-controls");
+    const picks = n("div", undefined, "cinema-dots");
+    picks.setAttribute("role", "group");
+    picks.setAttribute("aria-label", T("本月選片", "This month’s films"));
+    const pause = n("button", undefined, "cinema-playback");
+    pause.type = "button";
+    let paused = carouselPaused,
+      progressAnimation;
+    const progress = n("span", undefined, "cinema-progress");
+    progress.setAttribute("aria-hidden", "true");
+    function show(index) {
+      progressAnimation?.cancel();
+      progressAnimation = undefined;
+      slideIndex = index;
+      [...slides.children].forEach((slide, i) => {
+        slide.hidden = i !== index;
+      });
+      [...picks.children].forEach((pick, i) => {
+        pick.setAttribute("aria-pressed", String(i === index));
+      });
+      picks.children[index]?.append(progress);
+    }
+    function schedule() {
+      const running =
+        !paused &&
+        !slides.contains(document.activeElement) &&
+        !document.hidden &&
+        root.isConnected &&
+        stage === 11 &&
+        films.length > 1;
+      if (!running) {
+        progressAnimation?.pause();
+        return;
+      }
+      if (progressAnimation) {
+        progressAnimation.play();
+        return;
+      }
+      progressAnimation = progress.animate(
+        [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
+        { duration: 3000, fill: "forwards" },
+      );
+      progressAnimation.onfinish = () => {
+        show((slideIndex + 1) % films.length);
+        schedule();
+      };
+    }
+    function updatePlayback() {
+      pause.textContent = paused
+        ? T("播放輪播", "Play slideshow")
+        : T("暫停輪播", "Pause slideshow");
+      schedule();
+    }
+    films.forEach(({ index, copy }, i) => {
+      const film = DATA.films[index],
+        slide = n("article", undefined, "cinema-slide"),
+        image = n("img");
+      image.src = "" + MOVIES[index].img;
+      image.alt = "";
+      image.loading = i === slideIndex ? "eager" : "lazy";
+      const text = n("div", undefined, "cinema-slide-copy");
+      text.append(
+        n("p", String(film.year), "about-eyebrow"),
+        n("h3", tr(film.title)),
+        n("p", copy),
+      );
+      const actions = n("div", undefined, "cinema-actions");
+      const archive = n(
+        "button",
+        T("查看影片檔案", "View film dossier"),
+        "carousel-open",
+      );
+      const discussion = n(
+        "button",
+        T("參與本月討論", "Join this month’s discussion"),
+        "carousel-open",
+      );
+      archive.type = discussion.type = "button";
+      archive.onclick = () => chooseFilm(index);
+      discussion.onclick = () => window.HKOpenMonthlyDiscussion?.();
+      actions.append(archive, discussion);
+      text.append(actions);
+      slide.append(image, text);
+      slides.append(slide);
+      const pick = n("button", tr(film.title));
+      pick.type = "button";
+      pick.onclick = () => {
+        show(i);
+        schedule();
+      };
+      picks.append(pick);
+    });
+    controls.append(picks, pause);
+    root.append(heading, slides, controls);
+    pause.onclick = () => {
+      paused = !paused;
+      carouselPaused = paused;
+      updatePlayback();
+    };
+    root.addEventListener("focusin", schedule);
+    root.addEventListener("focusout", () => queueMicrotask(schedule));
+    document.addEventListener("visibilitychange", schedule);
+    stopCarousel = () => {
+      progressAnimation?.cancel();
+      document.removeEventListener("visibilitychange", schedule);
+    };
+    show(slideIndex);
+    updatePlayback();
+    queueMicrotask(schedule);
+    return root;
+  }
+  function period() {
+    let label = el("coverPeriod");
+    if (!label) {
+      label = n("p", undefined, "cover-period");
+      label.id = "coverPeriod";
+      el("coverText").after(label);
+    }
+    label.textContent = T(
+      "1990—2010・後社會主義語境下的香港電影",
+      "1990–2010 · Hong Kong cinema in a postsocialist context",
+    );
+  }
+  function renderAbout() {
+    inner = introInner;
+    window.HKDisposeLocationMaps?.(inner);
+    inner.replaceChildren();
+    const archiveNav = n("nav", undefined, "room-nav about-archive-nav");
+    archiveNav.setAttribute("aria-label", T("檔案分類", "Archive categories"));
+    for (const [key, title] of [
+      ["about", T("關於這次漫遊", "About this memory tour")],
+      ["films", T("影片庫", "Film library")],
+      ["discussions", T("專題討論", "Discussions")],
+      ["materials", T("材料目錄", "Materials catalogue")],
+    ]) {
+      const b = n("button", title, "room-text-button");
+      b.type = "button";
+      b.setAttribute("aria-pressed", String(key === "about" && stage === 11));
+      b.onclick = () => {
+        if (key !== "about") window.HKOpenArchiveSection(key);
+      };
+      archiveNav.append(b);
+    }
+    inner.append(archiveNav);
+    const aboutCopy = n("div", undefined, "about-copy");
+    aboutCopy.append(
+      n("p", T("關於這次漫遊", "ABOUT THE PROJECT"), "about-eyebrow"),
+      n(
+        "h2",
+        T("香港電影・記憶漫遊", "Hong Kong Cinema · Memory Tour"),
+        "sceneTitle",
+      ),
+      n(
+        "p",
+        T(
+          "我們在電影裡看見的香港，如何成為我們記得的香港？",
+          "How does the Hong Kong we see on screen become the Hong Kong we remember?",
+        ),
+        "about-lead",
+      ),
+    );
+    const intro = n("section", undefined, "about-introduction");
+    intro.append(
+      n("h3", T("網站緣起", "About the project")),
+      n(
+        "p",
+        T(
+          "「香港電影・記憶漫遊」是一個關於香港電影與城市記憶的線上展覽。我們的使命，是讓電影留下的香港城市記憶有跡可循，也為不同觀眾的觀看經驗留下一個位置。 電影透過取景、敘事與表演，將日常生活化為可以反覆觀看的城市影像。我們把影片檔案、取景地圖與觀眾回憶放在一起，邀請你對照銀幕上的香港、不同時期的街道，以及自己記憶中的城市。",
+          "Hong Kong Cinema · Memory Tour is an online exhibition about Hong Kong cinema and urban memory. Our mission is to help visitors trace the city’s memories through film and to give audiences a place to record their own viewing experiences. Through filming locations, storytelling and performance, cinema turns everyday life into images we can return to. By bringing film records, location maps and audience recollections together, we invite you to compare the Hong Kong you see on screen with its streets at different moments in time and with the city as you remember it.",
+        ),
+      ),
+      n(
+        "p",
+        T(
+          "每月，我們以一個主題串連選片與專題討論。你可以查閱影片檔案與材料來源，在地圖上比較不同年份的街景，也可以沿著物件、人物與取景地的線索展開漫遊。旅程結束時，不妨寫一張明信片，記下曾經的觀影回憶，或這次漫遊帶給你的新發現。",
+          "Each month, a theme connects our film selection with related discussions. You can browse the film records and their sources, compare street views from different years on the map, or follow a trail of objects, people and filming locations. At the end of your tour, you can write a postcard to capture a memory of watching a film or something you discovered during this visit.",
+        ),
+      ),
+      n(
+        "p",
+        T(
+          "本網站的願景是建立一個包容且可持續的數碼空間，讓人們透過香港電影這一活態記錄，探究文化變遷。檔案館促進電影人、研究學者、影視工作者與本地、移民及海外觀眾之間的對話，藉此將香港的影像記憶與更廣泛的後社會主義轉型及跨國文化交流連結起來。我們希望藉此支持教育與研究，促進公眾討論，並為後代保存多元的聲音。",
+          "Our vision is to build an inclusive and sustainable digital space where Hong Kong cinema can be studied as a living record of cultural change. By bringing filmmakers, research scholars and other film and television workers into dialogue with local, migrant and overseas audiences, the archive aims to connect Hong Kong’s cinematic memories with broader postsocialist transformations and transnational cultural exchange. We hope to support education, research and public discussion while preserving a diversity of voices for future generations.",
+        ),
+      ),
+    );
+    aboutCopy.append(intro);
+    const periodSection = n(
+      "section",
+      undefined,
+      "about-introduction about-period",
+    );
+    periodSection.append(
+      n("p", "1990–2010", "about-eyebrow"),
+      n("h3", T("選片的時間範圍", "The period covered by the selection")),
+      n(
+        "p",
+        T(
+          "我們以 1990—2010 年為上映年份範圍，比較香港回歸前、回歸之際及其後的電影。五部入選作品實際上映於 1994—2010 年，讓我們追問：銀幕如何想像不同時期的香港？",
+          "We use 1990–2010 as a release-date window to compare films from before, around and after the 1997 handover. Our five films, released between 1994 and 2010, let us ask how Hong Kong was imagined across this span.",
+        ),
+      ),
+      n(
+        "p",
+        T(
+          "這段範圍橫跨1997年香港回歸，也涵蓋2003年《內地與香港關於建立更緊密經貿關係的安排》簽署後，香港電影進入內地市場的條件出現變化的時期。將這些作品放在一起，可以比較電影在不同時點如何描寫城市，也可以追問它們在甚麼條件下製作、發行和被觀看。",
+          "It spans the 1997 handover and the period after the 2003 Closer Economic Partnership Arrangement, which changed the terms under which Hong Kong films could enter the mainland market. Bringing these films together lets us compare how they depict the city at different moments and ask how they were made, distributed and seen.",
+        ),
+      ),
+      link(
+        T(exhibitionSources[0][0].zh, exhibitionSources[0][0].en),
+        exhibitionSources[0][1],
+      ),
+    );
+    const lens = n("section", undefined, "about-lens");
+    lens.append(
+      n("h4", T("後社會主義作為閱讀視角", "Reading through postsocialism")),
+      n(
+        "p",
+        T(
+          "我們以「後社會主義」為視角，追問中國內地的市場化與區域電影產業的變化，如何與香港電影相互交織。我們把「誰製作、誰發行電影」與「電影如何呈現勞動、歸屬和城市生活」放在一起考察，並在有具體材料支持時建立兩者之間的聯繫。",
+          "We use postsocialism as a lens for asking how mainland China’s market reforms and changing regional film industries intersected with Hong Kong cinema. It helps us connect questions about who makes and circulates films with questions about how those films portray work, belonging and city life. We apply this lens where the materials support the connection.",
+        ),
+      ),
+      n(
+        "p",
+        T(
+          "觀看時，可以把兩個問題放在一起：銀幕如何重構香港的日常生活，這些銀幕形象又在怎樣的產業條件下流通？因此，選片以作品的上映年份為準。故事發生的年代，以及作品製作和流通的歷史條件，會在各部影片的檔案裡分開交代。",
+          "It brings two questions together. How does the screen reconstruct everyday life in Hong Kong? Under what industrial conditions do those images circulate? We therefore use release dates to define the selection. The film dossiers distinguish the period depicted on screen from the historical conditions in which each film was made and circulated.",
+        ),
+      ),
+      link(
+        T("閱讀「後社會主義」概念來源", "Read about postsocialism"),
+        exhibitionSources[1][1],
+      ),
+    );
+    periodSection.append(lens);
+    aboutCopy.append(periodSection);
+    inner.append(carousel(window.HKMonthlyProgramme()));
+    const map = n("section", undefined, "about-introduction archive-map-entry");
+    map.id = "about-map";
+    map.append(
+      n("h3", T("從銀幕走到街上", "From the screen to the street")),
+      n(
+        "p",
+        T(
+          "在地圖上選一個取景地，比較不同年份的街景照片。",
+          "Choose a filming location and compare street photographs from different years.",
+        ),
+      ),
+    );
+    inner.append(map, aboutCopy);
+    window.HKRenderLocationMap?.(map);
+    const actions = n("div", undefined, "about-intro-actions");
+    const start = n(
+      "button",
+      T("開始記憶漫遊", "Begin the memory tour"),
+      "primary",
+    );
+    start.onclick = () => go(1);
+    const sources = n(
+      "a",
+      T("資料與圖片來源", "Sources and image credits"),
+      "outline map-overview-link",
+    );
+    sources.href = "#archive/materials";
+    sources.onclick = (e) => {
+      e.preventDefault();
+      window.HKOpenArchiveSection("materials");
+    };
+    const feedback = n(
+      "a",
+      T("意見回饋", "Website feedback"),
+      "outline map-overview-link",
+    );
+    feedback.href = "https://hk-cinema-memory-tour-replica.rita-zheng.chatgpt.site/feedback?lang=" + lang;
+    actions.append(start, sources, feedback);
+    inner.append(actions);
+  }
+  period();
+  const baseRender = render;
+  render = function () {
+    baseRender();
+    period();
+    if (stage !== 11) stopCarousel();
+    if (stage === 11) renderAbout();
+  };
+  const baseGo = go;
+  go = function (next, ...args) {
+    if (
+      stage === 11 &&
+      next !== 11 &&
+      ["#about", "#about-map"].includes(location.hash)
+    )
+      history.replaceState(
+        null,
+        "",
+        next === 9 ? "#archive/films" : location.pathname,
+      );
+    baseGo(next, ...args);
+  };
+  function openLegacyCredits() {
+    history.replaceState(null, "", "#archive/materials");
+    window.HKOpenArchiveSection("materials");
+  }
+  window.addEventListener("popstate", () => {
+    if (location.hash === "#about-map") {
+      go(11);
+      scrollToTotalMap();
+    } else if (location.hash === "#about") go(11);
+    else if (location.hash === "#credits") openLegacyCredits();
+    else if (stage === 11) go(location.hash.startsWith("#archive") ? 9 : 0);
+  });
+  if (location.hash === "#about-map") {
+    go(11);
+    scrollToTotalMap();
+  } else if (location.hash === "#about") go(11);
+  if (location.hash === "#credits") openLegacyCredits();
+})();
+
+</script>
+<script src="./archive-14.js"></script>
+<script>
+(() => {
+  "use strict";
+  const T = (z, e) => (lang === "zh" ? z : e),
+    n = (tag, text, cls) => {
+      const e = document.createElement(tag);
+      if (text !== undefined) e.textContent = text;
+      if (cls) e.className = cls;
+      return e;
+    };
+  const profile = {
+    ce: {
+      plot: [
+        [
+          "故事從警員223失戀開始。他把五月一日訂為等待的期限，天天買一罐當日到期的鳳梨。期限到了，他在酒吧遇到一位戴金色假髮的女子；她也剛經歷了一場失敗的走私交易。",
+          "After a breakup, Cop 223 buys tins of pineapple marked with a 1 May expiry date. When his deadline arrives, he meets a woman in a blonde wig in a bar, following her failed smuggling operation.",
+        ],
+        [
+          "第二段轉到快餐店。警員663習慣替空姐女友買宵夜，兩人分手後，店員阿菲拿到他公寓的鑰匙，悄悄更換屋裡的東西。影片把兩段關係並置：一個人為等待設定期限，另一個人透過改變房間試著靠近對方。",
+          "The second story starts at a takeaway counter. After Cop 663 breaks up with his flight attendant girlfriend, Faye gets hold of the key to his flat and quietly changes things around the room. In one story, waiting has an expiry date; in the other, a room becomes a means of getting closer.",
+        ],
+      ],
+      cast: [
+        [
+          "金城武",
+          "警員223（何志武）",
+          "Takeshi Kaneshiro",
+          "Cop 223 (He Qiwu)",
+        ],
+        ["林青霞", "金髮女子", "Brigitte Lin", "Woman in a blonde wig"],
+        ["梁朝偉", "警員663", "Tony Leung Chiu-wai", "Cop 663"],
+        ["王菲", "快餐店店員阿菲", "Faye Wong", "Faye, a takeaway worker"],
+        ["周嘉玲", "空中服務員", "Valerie Chow", "Flight attendant"],
+      ],
+      tracks: [
+        [
+          "California Dreamin’",
+          "The Mamas & the Papas",
+          "阿菲在快餐店反覆播放的歌曲。",
+          "Faye plays it repeatedly at the takeaway.",
+          "https://music.apple.com/us/artist/the-mamas-the-papas/62313",
+        ],
+        [
+          "夢中人",
+          "王菲 · Faye Wong",
+          "改編自 The Cranberries 的〈Dreams〉。",
+          "A Cantonese cover of the Cranberries’ “Dreams.”",
+          "https://music.apple.com/us/song/1488066990",
+        ],
+      ],
+      refs: [
+        [
+          "The Criterion Collection",
+          "https://www.criterion.com/films/226-chungking-express",
+        ],
+        [
+          "Criterion：王菲、〈夢中人〉與《重慶森林》",
+          "https://www.criterion.com/current/posts/6640-a-cantopop-dream-girl-s-first-film-reverie",
+        ],
+        [
+          "香港旅遊發展局 · 中環半山扶梯",
+          "https://www.discoverhongkong.com/eng/place-to-go/travel.guide-central-mid-levels-escalator.html",
+        ],
+      ],
+    },
+    mh: {
+      plot: [
+        [
+          "中秋在屋邨長大，離開學校後替人收債。一次收債，他認識了需要換腎的阿屏；總跟著他的阿龍也成為三人關係的一部分。阿屏的病把日常玩笑和相處變成一場有時限的等待。",
+          "Autumn Moon grows up on a housing estate and collects debts after leaving school. On a job he meets Ping, who needs a kidney transplant. His companion Lung becomes part of their small circle, whose ordinary exchanges are shadowed by Ping’s illness.",
+        ],
+        [
+          "一位少女留下的遺書讓幾個年輕人的故事交錯。中秋的獨白、屋邨球場和墓地反覆出現；可以留意電影怎樣讓他一面急於照顧別人，一面看不見自己的出路。",
+          "A girl’s letters after her death bring several young lives together. Moon’s voice-over returns over views of the estate court and cemetery: he wants to help the others while struggling to see a future of his own.",
+        ],
+      ],
+      cast: [
+        ["李燦森", "中秋", "Sam Lee", "Autumn Moon"],
+        ["嚴栩慈", "阿屏", "Neiky Yim", "Ping"],
+        ["李棟全", "阿龍", "Wenders Li", "Lung"],
+        ["譚嘉荃", "阿珊", "Amy Tam", "Susan"],
+      ],
+      tracks: [
+        [
+          "原創配樂 · Original score",
+          "林華全 · Lam Wah-chuen",
+          "釜山國際電影節片目列有配樂署名，未附逐曲清單。",
+          "BIFF credits Lam for music and does not list individual cues.",
+        ],
+      ],
+      refs: [
+        [
+          "釜山國際電影節 · 影片及演職員檔案",
+          "https://www.biff.kr/eng/html/archive/arc_history_view.asp?kind=history&m_idx=491&page=1&pyear=1997&sec=112",
+        ],
+        [
+          "香港電影資料館 · 百部不可不看的香港電影",
+          "https://www.filmarchive.gov.hk/documents/5.-Exhibition-and-Screening/100_Must_See_Booklet.pdf",
+        ],
+        [
+          "Asian Film Archive · 4K 修復放映",
+          "https://asianfilmarchive.org/event-calendar/4k-made-in-hong-kong-1997/",
+        ],
+        ["香港電影金像獎 · 第17屆", "https://hkfaa.com/winnerlist17.html"],
+      ],
+    },
+    ia: {
+      plot: [
+        [
+          "陳永仁是警方派入黑幫的臥底；劉健明受黑幫首領韓琛安排進入警隊。一次毒品交易使兩邊察覺消息外洩，兩個人都要找出對方，同時掩蓋自己的身份。",
+          "Chan Wing-yan is a police officer undercover in a triad. Lau Kin-ming enters the police on orders from triad boss Hon Sam. After a drug operation exposes a leak on both sides, each man has to identify the other without revealing himself.",
+        ],
+        [
+          "音響店裡，兩人可以暫時只是聽歌的陌生人。到了天台，他們不得不直面身份與證據。兩種結尾保留了不同的後果；第一次觀看可先讀劇情，之後可到「幕後與版本」比較結局。",
+          "In the hi-fi shop they are briefly strangers listening to a record. On the rooftop, identity and evidence can no longer be avoided. Two endings leave different consequences; compare them after watching in Behind the scenes & editions.",
+        ],
+      ],
+      cast: [
+        ["梁朝偉", "陳永仁", "Tony Leung Chiu-wai", "Chan Wing-yan"],
+        ["劉德華", "劉健明", "Andy Lau", "Lau Kin-ming"],
+        ["黃秋生", "黃志誠警司", "Anthony Wong", "Superintendent Wong"],
+        ["曾志偉", "韓琛", "Eric Tsang", "Hon Sam"],
+        ["陳慧琳", "李心兒醫生", "Kelly Chen", "Dr Lee"],
+        ["鄭秀文", "Mary", "Sammi Cheng", "Mary"],
+      ],
+      tracks: [
+        [
+          "被遺忘的時光",
+          "蔡琴 · Tsai Chin",
+          "兩人在音響店一同試聽。",
+          "The recording both men listen to at the hi-fi shop.",
+          "https://music.apple.com/ie/song/905228611",
+        ],
+        [
+          "無間道",
+          "梁朝偉、劉德華 · Tony Leung and Andy Lau",
+          "伍樂城作曲，林夕填詞。",
+          "Music by Ronald Ng; lyrics by Lin Xi.",
+        ],
+      ],
+      refs: [
+        [
+          "The Criterion Collection · Infernal Affairs",
+          "https://www.criterion.com/films/32453-infernal-affairs",
+        ],
+        ["香港電影金像獎 · 第22屆", "https://www.hkfaa.com/winnerlist22.html"],
+        [
+          "Criterion Channel · 另一結尾",
+          "https://www.criterionchannel.com/supplements/lUU421BY/infernal-affairs-alternate-ending",
+        ],
+        ["IMDb · 曲目資料", "https://www.imdb.com/title/tt0338564/soundtrack/"],
+      ],
+    },
+    kh: {
+      plot: [
+        [
+          "阿星和肥仔骨冒充斧頭幫進入豬籠城寨，本想嚇唬居民，反而引來真正的幫派。幾位以日常手藝維生的住戶出手，暴露了原本藏起來的武功。",
+          "Sing and Bone arrive at Pigsty Alley posing as members of the Axe Gang. Their attempt to intimidate residents draws the real gang, and several residents reveal skills they have concealed behind ordinary trades.",
+        ],
+        [
+          "衝突升級後，阿星一度替幫派效力，並碰上童年曾救過的啞女。棒棒糖把兩次相遇連起來，也讓他面對自己曾想成為甚麼樣的人。",
+          "As the conflict escalates, Sing works for the gang and encounters the mute girl he tried to help as a child. A lollipop connects the two encounters and recalls the kind of person he once wanted to be.",
+        ],
+      ],
+      cast: [
+        ["周星馳", "阿星", "Stephen Chow", "Sing"],
+        ["林子聰", "肥仔骨", "Lam Tze-chung", "Bone"],
+        ["元秋", "包租婆", "Yuen Qiu", "Landlady"],
+        ["元華", "包租公", "Yuen Wah", "Landlord"],
+        ["梁小龍", "火雲邪神", "Leung Siu-lung", "The Beast"],
+        ["黃聖依", "啞女芳兒", "Huang Shengyi", "Fong"],
+        ["陳國坤", "斧頭幫琛哥", "Danny Chan", "Brother Sum"],
+      ],
+      tracks: [
+        [
+          "Nothing Ventured, Nothing Gained",
+          "黃英華 · Raymond Wong",
+          "與斧頭幫相連的配樂。",
+          "A cue associated with the Axe Gang.",
+          "https://music.apple.com/us/album/kung-fu-hustle/1881377262",
+        ],
+        [
+          "東海漁歌",
+          "Fisherman’s Song of the East China Sea",
+          "收錄於電影原聲帶，與城寨場景相連。",
+          "A soundtrack piece associated with the residents of Pigsty Alley.",
+        ],
+        [
+          "馬刀舞曲 · Sabre Dance",
+          "阿拉姆·哈恰圖良 · Aram Khachaturian",
+          "原聲帶收錄的古典作品。",
+          "A classical piece included on the soundtrack album.",
+        ],
+      ],
+      refs: [
+        [
+          "Sony Pictures · Kung Fu Hustle",
+          "https://www.sonypictures.com/movies/kungfuhustle",
+        ],
+        ["香港電影金像獎 · 第24屆", "https://hkfaa.com/winnerlist24.html"],
+        [
+          "FilmMusic.com · 原聲帶曲目",
+          "https://filmmusic.com/album/kung-fu-hustle/",
+        ],
+      ],
+    },
+    er: {
+      plot: [
+        [
+          "六十年代的上環，羅家開鞋店維生。小兒子進二從店裡往街上跑，哥哥進一是家裡引以為傲的運動健將。影片先讓觀眾熟悉做鞋、上學、街坊串門的日常。",
+          "In 1960s Sheung Wan, the Law family earns a living making shoes. The younger son Jin-er runs between the shop and the street, while his older brother Jin-yi is a promising athlete. The film first settles into the ordinary rhythms of work, school and neighbours dropping in.",
+        ],
+        [
+          "颱風和哥哥的病相繼打亂生活。影片保留小兒子的觀看角度：他未必明白大人在承受甚麼，卻記得鞋店、哥哥的東西和街上看過的景象。",
+          "A typhoon and the older brother’s illness disrupt the family’s routines. The younger son does not fully understand what the adults face, but he remembers the shop, his brother’s belongings and things he saw in the street.",
+        ],
+      ],
+      cast: [
+        ["任達華", "羅父", "Simon Yam", "Father Law"],
+        ["吳君如", "羅母", "Sandra Ng", "Mother Law"],
+        ["李治廷", "羅進一", "Aarif Lee", "Law Jin-yi"],
+        ["鍾紹圖", "羅進二（大耳牛）", "Buzz Chung", "Law Jin-er (Big Ears)"],
+        ["蔡穎恩", "芳菲", "Evelyn Choi", "Flora"],
+      ],
+      tracks: [
+        [
+          "歲月輕狂",
+          "李治廷 · Aarif Lee",
+          "盧冠廷作曲、羅啟銳填詞；第29屆香港電影金像獎最佳原創電影歌曲。",
+          "Music by Lowell Lo, lyrics by Alex Law; Best Original Film Song at the 29th Hong Kong Film Awards.",
+          "https://www.youtube.com/watch?v=UmJKKA7o2Fk",
+        ],
+      ],
+      refs: [
+        [
+          "香港電影發展局 · 柏林影展水晶熊獎",
+          "https://www.fdc.gov.hk/en/archive_detail.php?id=2022051664000000000",
+        ],
+        ["香港電影金像獎 · 第29屆", "https://www.hkfaa.com/winnerlist29.html"],
+        [
+          "香港旅遊發展局 · 永利街",
+          "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-wing-lee-street.html",
+        ],
+      ],
+    },
+  };
+  const roleNotes = {
+    ce: [
+      [
+        "被女友拋下後，用罐頭上的到期日給等待設限。",
+        "Sets an expiry date on his wait after a breakup.",
+      ],
+      [
+        "一筆交易出了差錯，在酒吧遇見警員223。",
+        "Meets Cop 223 in a bar after a deal goes wrong.",
+      ],
+      [
+        "與空姐分手，仍照常到快餐店買宵夜。",
+        "Keeps visiting the takeaway after his flight attendant girlfriend leaves.",
+      ],
+      [
+        "在快餐店工作，拿到663家的鑰匙後，悄悄改動屋內擺設。",
+        "Works at the takeaway and quietly changes things around Cop 663’s flat.",
+      ],
+      [
+        "離開663後，把鑰匙留在快餐店。",
+        "Leaves Cop 663’s key at the takeaway after their breakup.",
+      ],
+    ],
+    mh: [
+      [
+        "替人收債，在屋邨認識阿屏。",
+        "Collects debts and meets Ping on the estate.",
+      ],
+      [
+        "患有腎病，與中秋逐漸親近。",
+        "Has kidney disease and grows close to Autumn Moon.",
+      ],
+      [
+        "中秋的朋友，常跟著他在屋邨活動。",
+        "Moon’s friend and companion around the estate.",
+      ],
+      [
+        "她留下的信把幾個年輕人的故事連在一起。",
+        "Her letters bring several young lives together.",
+      ],
+    ],
+    ia: [
+      [
+        "警方派入黑幫的臥底，黃警司是他的聯絡人。",
+        "An undercover police officer whose handler is Superintendent Wong.",
+      ],
+      [
+        "韓琛安插在警隊的內鬼，與陳永仁互相追查。",
+        "Hon Sam’s mole inside the police, tasked with finding the other infiltrator.",
+      ],
+      [
+        "安排陳永仁潛入黑幫，掌握他的警察身份。",
+        "Sends Chan undercover and knows his real identity.",
+      ],
+      [
+        "黑幫首領，把劉健明安插進警隊。",
+        "Triad boss who plants Lau inside the police.",
+      ],
+      [
+        "陳永仁的心理醫生；診室是他少數能談及自身處境的地方。",
+        "Chan’s psychiatrist, one of the few people to whom he can speak about his situation.",
+      ],
+      ["劉健明的伴侶。", "Lau Kin-ming’s partner."],
+    ],
+    kh: [
+      [
+        "想加入斧頭幫，冒名闖進城寨，最後不得不在幫派和居民之間作選擇。",
+        "Wants to join the Axe Gang but must choose between the gang and the residents.",
+      ],
+      [
+        "阿星的同伴，跟他一同冒充斧頭幫。",
+        "Sing’s companion in posing as a gang member.",
+      ],
+      [
+        "城寨的包租婆，危急時才顯露武功。",
+        "The landlady reveals her martial skills when the estate is threatened.",
+      ],
+      [
+        "包租婆的丈夫，也一直隱藏自己的本領。",
+        "The landlady’s husband, who also keeps his abilities hidden.",
+      ],
+      [
+        "斧頭幫找來的高手，成為阿星最後的對手。",
+        "A fighter enlisted by the Axe Gang and Sing’s final opponent.",
+      ],
+      [
+        "童年與阿星相識；棒棒糖讓兩次相遇連在一起。",
+        "Knew Sing as a child; the lollipop connects their two encounters.",
+      ],
+      [
+        "斧頭幫首領，帶人進入城寨。",
+        "Leads the Axe Gang into conflict with the estate.",
+      ],
+    ],
+    er: [
+      ["在永利街開鞋店，靠做鞋養家。", "Makes shoes to support the family."],
+      [
+        "和丈夫打理鞋店，也照顧兩個孩子。",
+        "Runs the shoe shop with her husband and cares for their sons.",
+      ],
+      [
+        "哥哥，擅長田徑；他的病改變一家人的生活。",
+        "The older brother, a promising athlete whose illness changes family life.",
+      ],
+      [
+        "弟弟；觀眾從他的眼睛看見羅家的日常。",
+        "The younger brother, whose eyes shape our view of the family.",
+      ],
+      ["進一喜歡的女孩。", "The girl Jin-yi likes."],
+    ],
+  };
+  const settings = {
+    ce: [
+      "故事在尖沙咀與中環之間移動：第一段從重慶大廈一帶開始，第二段圍繞快餐店、半山扶梯和警員663的住處。",
+      "The first story begins around Chungking Mansions in Tsim Sha Tsui; the second moves among the takeaway, the Mid-Levels Escalators and Cop 663’s flat.",
+    ],
+    mh: [
+      "屋邨是中秋、阿屏與阿龍的日常活動範圍；球場、樓梯和走廊連起他們在屋邨的生活，墓地則與密集的居住空間形成對照。",
+      "The estate’s court, staircases and corridors connect the daily lives of Moon, Ping and Lung. The cemetery contrasts with that dense residential space.",
+    ],
+    ia: [
+      "音響店讓兩名臥底在不知彼此身份時相遇。警署、錄音室般的監聽空間與天台，分別把搜證、監聽和正面對峙變成可辨認的場景。",
+      "The hi-fi shop brings the undercover men together before they know who the other is. The police station, surveillance rooms and rooftop distinguish investigation, listening and confrontation.",
+    ],
+    kh: [
+      "故事設定在四十年代的上海。豬籠城寨是片中的虛構街區；看院子、樓梯和走廊，可以辨認住戶從哪裡進入每一場打鬥。",
+      "The story is set in 1940s Shanghai. Pigsty Alley is fictional: the courtyard, stairs and balconies show how residents enter each fight.",
+    ],
+    er: [
+      "故事回望六十年代香港，實際取景包括上環永利街。鞋店、街道和鄰里把羅家生活放在同一個可步行的空間裡。",
+      "The story looks back at 1960s Hong Kong and was filmed in part on Wing Lee Street in Sheung Wan. The shop, street and neighbours put the Laws’ daily life within walking distance.",
+    ],
+  };
+  window.HKFilmProfiles = profile;
+  window.HKFilmRoleNotes = roleNotes;
+  const locale = (pair) => T(...pair);
+  function paragraphList(host, paragraphs) {
+    for (const copy of paragraphs) host.append(n("p", locale(copy)));
+  }
+  function sourceList(host, refs) {
+    const ul = n("ul", undefined, "film-source-list");
+    for (const [label, url] of refs) {
+      const li = n("li"),
+        a = n("a", label);
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      li.append(a);
+      ul.append(li);
+    }
+    host.append(ul);
+  }
+  const achievements = {
+    ce: [
+      "約港幣768萬",
+      "About HK$7.68 million",
+      "China-Underground 電影資料庫",
+      "https://china-underground.com/wp/movies/chungking-express/",
+      14,
+      "最佳電影、最佳導演（王家衛）、最佳男主角（梁朝偉）等。",
+      "Best Film, Best Director (Wong Kar-wai) and Best Actor (Tony Leung), among others.",
+      "羅傑・艾伯特在美國上映時的影評中，把王家衛的拍法與高達相比，也提醒讀者，影片的魅力更多來自形式，而非情節。",
+      "Reviewing the US release, Roger Ebert compared Wong’s approach to Godard and found its appeal more in its filmmaking than in its plot.",
+      "Roger Ebert",
+      "https://www.rogerebert.com/reviews/chungking-express-1996",
+    ],
+    mh: [
+      "約港幣190萬",
+      "About HK$1.9 million",
+      "University of Southampton · Xu Xiao",
+      "https://eprints.soton.ac.uk/350770/1/X.Xu_20PhD_20Thesis_202012.pdf",
+      17,
+      "最佳電影、最佳導演（陳果）、最佳新演員（李燦森）。",
+      "Best Film, Best Director (Fruit Chan) and Best New Performer (Sam Lee).",
+      "《南華早報》1997年的影評肯定電影拍出商業片少見的香港青年生活。",
+      "A 1997 South China Morning Post review praised its portrait of Hong Kong youth, a subject rarely captured as well by commercial films.",
+      "South China Morning Post",
+      "https://www.scmp.com/article/210951/prize-winning-triad-tale-hits-right-notes",
+    ],
+    ia: [
+      "港幣55,057,176元",
+      "HK$55,057,176",
+      "MovieSuper",
+      "https://www.moviesuper.com/movieinfo/boxoffice.aspx?Top50=y&lang=en",
+      22,
+      "最佳電影、最佳導演（劉偉強、麥兆輝）、最佳男主角（梁朝偉）等。",
+      "Best Film, Best Director (Andrew Lau and Alan Mak) and Best Actor (Tony Leung), among others.",
+      "羅傑・艾伯特指出，雙臥底故事愈複雜，兩個主角長期掩飾身份的絕望就愈明顯。",
+      "Roger Ebert argued that as the double-undercover plot gets more intricate, the two leads’ hidden desperation becomes more apparent.",
+      "Roger Ebert",
+      "https://www.rogerebert.com/reviews/infernal-affairs-2004",
+    ],
+    kh: [
+      "港幣61,278,697元",
+      "HK$61,278,697",
+      "MovieSuper",
+      "https://www.moviesuper.com/movieinfo/boxoffice.aspx?Top50=y&lang=en",
+      24,
+      "最佳電影、最佳男配角（元華）、最佳動作設計等。",
+      "Best Film, Best Supporting Actor (Yuen Wah) and Best Action Choreography, among others.",
+      "羅傑・艾伯特認為，喜劇讓高度風格化的打鬥保有輕快的節奏。",
+      "Roger Ebert noted how comedy keeps the heavily stylised fights light on their feet.",
+      "Roger Ebert",
+      "https://www.rogerebert.com/reviews/kung-fu-hustle-2005",
+    ],
+    er: [
+      "約港幣2,310萬",
+      "About HK$23.1 million",
+      "香港立法會 · 電影發展基金資料",
+      "https://www.legco.gov.hk/yr15-16/chinese/fc/fc/w_q/cedb-cci-c.pdf",
+      29,
+      "最佳編劇（羅啟銳）、最佳男主角（任達華）、最佳新演員（李治廷）、最佳原創電影歌曲（〈歲月輕狂〉）。",
+      "Best Screenplay (Alex Law), Best Actor (Simon Yam), Best New Performer (Aarif Lee) and Best Original Film Song.",
+      "LoveHKFilm 的影評認為故事走的是熟悉的家庭劇路線，但情感仍有說服力。",
+      "LoveHKFilm found the family drama familiar in outline but felt its sentiment was earned.",
+      "LoveHKFilm",
+      "https://www.lovehkfilm.com/reviews_2/echoes_of_the_rainbow.html",
+    ],
+  };
+  const awardRef = (year) => [
+    "香港電影金像獎 · 第" + year + "屆得獎名單",
+    "https://www.hkfaa.com/winnerlist" + year + ".html",
+  ];
+  const berlinRef = [
+    "香港電影發展局 · 柏林影展水晶熊獎",
+    "https://www.fdc.gov.hk/en/archive_detail.php?id=2022051664000000000",
+  ];
+  const rainbowRef = [
+    "香港電影資料館 · 歲月神偷放映資料",
+    "https://www.filmarchive.gov.hk/tc/web/hkfa/pe-event-2021-mna-fs-film03.html",
+  ];
+  window.HKFilmMaterialReferences = Object.fromEntries(
+    Object.entries(profile).map(([id, film]) => {
+      const [, , grossLabel, grossURL, year, , , , , mediaLabel, mediaURL] =
+        achievements[id];
+      return [
+        id,
+        [
+          ...film.refs,
+          [grossLabel, grossURL],
+          awardRef(year),
+          [mediaLabel, mediaURL],
+          ...(id === "er" ? [berlinRef, rainbowRef] : []),
+        ],
+      ];
+    }),
+  );
+  function fact(host, label, copy, refs = []) {
+    const section = n("section", undefined, "film-achievement");
+    section.append(n("h4", label), n("p", copy));
+    if (refs.length) sourceList(section, refs);
+    host.append(section);
+  }
+  const oldDossier = renderDossier;
+  renderDossier = function () {
+    window.HKDisposeLocationMaps?.(el("detailBox"));
+    oldDossier();
+    const id = DATA.films[film]?.id,
+      p = profile[id];
+    if (!p) return;
+    const names = [
+      T("影片與劇情", "Film & plot"),
+      T("角色與關係", "Characters"),
+      T("影片成就", "Achievements"),
+      T("場景與取景", "Locations"),
+      T("歌曲與配樂", "Music"),
+    ];
+    const nav = el("detailTabs");
+    nav.classList.add("dossier-section-nav");
+    nav.replaceChildren();
+    const jump = (i) => {
+      tab = i;
+      renderDossier();
+      nav.children[i]?.focus({ preventScroll: true });
+      el("detailBox").scrollIntoView({ block: "nearest" });
+    };
+    names.forEach((title, i) => {
+      const b = n("button", title, i === tab ? "active" : "");
+      b.type = "button";
+      b.setAttribute("aria-pressed", String(i === tab));
+      b.onclick = () => jump(i);
+      nav.append(b);
+    });
+    const discussion = n(
+      "button",
+      T("專題討論", "Discussions"),
+      "dossier-discussion-link",
+    );
+    discussion.type = "button";
+    discussion.onclick = () => window.HKOpenFilmDiscussions?.(id);
+    nav.append(discussion);
+    const host = el("detailBox"),
+      facts = host.querySelector(".film-facts"),
+      credits = host.querySelector(".profile-inline-sources");
+    const general = id === "er" ? [rainbowRef] : [p.refs[0]];
+    host.replaceChildren(n("h3", names[tab] || names[0]));
+    if (tab === 0) {
+      paragraphList(host, p.plot);
+      if (facts)
+        host.append(
+          n("h4", T("基本資料與演職員", "Film details & credits")),
+          facts,
+        );
+      if (credits) host.append(credits);
+      else sourceList(host, general);
+    } else if (tab === 1) {
+      const cast = n("dl", undefined, "film-cast-list");
+      p.cast.forEach(([zh, role, en, roleEn], i) => {
+        const pair = n("div");
+        pair.append(n("dt", T(role, roleEn)));
+        const who = n("dd", T(zh + " 飾", en));
+        if (roleNotes[id]?.[i]) who.append(n("p", locale(roleNotes[id][i])));
+        pair.append(who);
+        cast.append(pair);
+      });
+      host.append(cast);
+      sourceList(host, general);
+    } else if (tab === 2) {
+      const [
+        grossZh,
+        grossEn,
+        grossLabel,
+        grossURL,
+        year,
+        awardZh,
+        awardEn,
+        mediaZh,
+        mediaEn,
+        mediaLabel,
+        mediaURL,
+      ] = achievements[id];
+      fact(host, T("香港票房", "Hong Kong box office"), T(grossZh, grossEn), [
+        [grossLabel, grossURL],
+      ]);
+      fact(
+        host,
+        T("電影獎項", "Film awards"),
+        T(
+          "第" + year + "屆香港電影金像獎：" + awardZh,
+          "Hong Kong Film Awards (" + year + "): " + awardEn,
+        ),
+        [awardRef(year)],
+      );
+      if (id === "er")
+        fact(
+          host,
+          T("柏林影展", "Berlinale"),
+          T(
+            "第60屆柏林影展 Generation Kplus 兒童評審團水晶熊最佳長片。",
+            "Crystal Bear for Best Feature Film from the Generation Kplus children’s jury.",
+          ),
+          [p.refs[0]],
+        );
+      fact(host, T("媒體評價", "Critical reception"), T(mediaZh, mediaEn), [
+        [mediaLabel, mediaURL],
+      ]);
+    } else if (tab === 3) {
+      host.append(n("p", locale(settings[id])));
+      sourceList(host, ["ce", "er"].includes(id) ? [p.refs.at(-1)] : general);
+      const locations = n("div", undefined, "film-locations");
+      host.append(locations);
+      if (!window.HKRenderLocationMap?.(locations, id)) {
+        const total = n("button", T("查看總地圖", "View full map"), "outline");
+        total.type = "button";
+        total.onclick = () => window.HKOpenTotalMap?.();
+        locations.append(total);
+      }
+    } else if (tab === 4) {
+      const list = n("ul", undefined, "film-track-list");
+      for (const [title, credit, zh, en, url] of p.tracks) {
+        const li = n("li");
+        li.append(n("strong", title), n("span", credit), n("p", T(zh, en)));
+        if (url)
+          sourceList(li, [
+            [T("在 Apple Music 查看", "Open in Apple Music"), url],
+          ]);
+        list.append(li);
+      }
+      host.append(list);
+      sourceList(host, [p.refs[{ ce: 1, mh: 0, ia: 1, kh: 2, er: 1 }[id]]]);
+    }
+  };
+})();
+
+</script>
+<script>
+(() => {
+ const original = "https://hk-cinema-memory-tour-replica.rita-zheng.chatgpt.site/";
+ const wall = () => {
+ const message=lang==="en"?"Open the original site and choose Postcard Wall. Drafts stay here and will not be transferred.":"請在原站選擇「記憶郵局」。這裡的草稿不會傳送至原站。";
+ if(confirm(message))window.open(original+'?lang='+lang,'_blank','noopener,noreferrer');
+ };
+ window.openPostcardWall=wall;
+ const update=()=>{
+ const en=lang==='en';
+ el('openWall').textContent=en?'Postcard Wall ↗':'記憶郵局 ↗';
+ el('wallLinkEnd').textContent=en?'Original site ↗':'前往原站 ↗';
+ if(stage===7){
+ el('shareTitle').textContent=en?'Keep your postcard':'收藏你的明信片';
+ el('shareLead').textContent=en?'Download your card or JSON file here. To publish, create a card on the original site. Drafts are not transferred.':'在這裡下載明信片或 JSON 資料。如要公開發表，請在原站製作明信片。草稿不會自動傳送。';
+ }
+ };
+ const old=render;render=function(){const out=old.apply(this,arguments);update();return out};update();
+})();
+</script>
+</body
+></html>
